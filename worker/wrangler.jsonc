@@ -1,0 +1,24 @@
+{
+  "name": "hesabdar",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-27",
+
+  "assets": {
+    "directory": "../public"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hesabdar",
+      "database_id": "d56e8ae4-94ea-44c7-b372-2df625513e3c"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "59fb9faa316147949527901f1e611269"
+    }
+  ]
+}
