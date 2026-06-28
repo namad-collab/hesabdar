@@ -1,0 +1,25 @@
+body{
+    margin:0;
+    background:#f5f5f5;
+    font-family:tahoma;
+}
+
+.container{
+    width:600px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.08);
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+pre{
+    background:#eee;
+    padding:10px;
+    border-radius:5px;
+}
