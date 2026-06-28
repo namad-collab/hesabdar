@@ -17,6 +17,6 @@ export default {
     }
 
     // سرو فایل‌های استاتیک
-    return env.ASSETS.fetch(request);
+    //return env.ASSETS.fetch(request);
   }
 };
