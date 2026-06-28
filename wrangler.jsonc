@@ -1,9 +1,11 @@
 {
   "name": "hesabdar",
   "main": "src/index.js",
-  "compatibility_date": "2026-06-28",
+  "compatibility_date": "2026-06-27",
 
-  
+  "assets": {
+    "directory": "public"
+  },
 
   "d1_databases": [
     {

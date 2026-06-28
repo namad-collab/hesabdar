@@ -17,11 +17,6 @@ export default {
     }
 
     // سرو فایل‌های استاتیک
-    //return env.ASSETS.fetch(request);
-    return new Response("Hesabdar v0.1.0", {
-      headers: {
-        "content-type": "text/plain; charset=utf-8"
-      }
-});
+    return env.ASSETS.fetch(request);
   }
 };
