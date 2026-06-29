@@ -27,7 +27,11 @@ export async function createAccount(request, env) {
 
     const body = await request.json();
 
-    return ok(body);
+    const balance = Number(body.opening_balance || 0);
+
+    return ok({
+        balance
+    });
 
 }
 
