@@ -25,6 +25,10 @@ export async function getAccounts(env) {
 
 export async function createAccount(request, env) {
 
+    return ok({
+        test: "createAccount reached"
+    });
+
     const body = await request.json();
 
     if (!body.name?.trim())
