@@ -2,29 +2,127 @@
 <html lang="fa" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <title>حسابدار</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>حسابدار</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
 </head>
 
 <body>
 
-    <div class="container">
+<div class="layout">
 
-        <h1>حسابدار</h1>
+    <aside class="sidebar">
 
-        <p>نسخه 0.1.2</p>
+        <h2>حسابدار</h2>
 
-        <button id="btnPing">
-            تست ارتباط
-        </button>
+        <nav>
+
+            <a class="active">داشبورد</a>
+
+            <a>حساب ها</a>
+
+            <a>ثبت تراکنش</a>
+
+            <a>گزارشات</a>
+
+            <a>تنظیمات</a>
+
+        </nav>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <h1>داشبورد</h1>
+
+            <button id="btnPing">
+                تست ارتباط
+            </button>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>موجودی کل</h3>
+
+                <span id="balance">0</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>تعداد حساب ها</h3>
+
+                <span id="accounts">0</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>نسخه</h3>
+
+                <span id="version">-</span>
+
+            </div>
+
+        </section>
+
+        <hr>
+
+            <h2>حساب‌ها</h2>
+
+            <button id="btnNewAccount">
+            افزودن حساب
+            </button>
+
+            <table id="accountsTable">
+
+            <thead>
+
+            <tr>
+
+            <th>نام</th>
+
+            <th>نوع</th>
+
+            <th>موجودی</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+            </table>
+
+         <!-- <section>
+
+            <button id="btnNewAccount">
+                + حساب جدید
+            </button>
+
+        </section>
+
+        <div id="accountsContainer"></div> -->
 
         <pre id="result"></pre>
 
-    </div>
+    </main>
 
-    <script src="/js/app.js"></script>
+</div>
+
+<script src="/js/app.js"></script>
 
 </body>
 

@@ -1,5 +1,5 @@
 import { ok, error } from "./utils.js";
-
+import { query, first, run } from "./db.js";
 export async function api(request, env) {
 
     const url = new URL(request.url);

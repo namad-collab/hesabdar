@@ -1,15 +1,28 @@
-import { api } from "./api.js";
+import { error } from "./utils.js";
+import { ping } from "./api/ping.js";
+import { getAccounts, createAccount } from "./api/accounts.js";
+import { setup } from "./api/setup.js";
 
 export async function router(request, env) {
 
     const url = new URL(request.url);
 
-    if (url.pathname.startsWith("/api/")) {
-        return api(request, env);
+    if (url.pathname === "/api/ping")
+        return ping();
+
+    if (url.pathname === "/api/setup")
+        return setup(request, env);
+
+    if (url.pathname === "/api/accounts") {
+
+        if (request.method === "GET")
+            return getAccounts(env);
+
+        if (request.method === "POST")
+            return createAccount(request, env);
+
     }
 
-    return new Response("Not Found", {
-        status: 404
-    });
+    return error("API Not Found",404);
 
 }
