@@ -27,7 +27,30 @@ export async function createAccount(request, env) {
 
     const body = await request.json();
 
-    return ok(body);
+    const balance = Number(body.opening_balance || 0);
+
+    const result = await run(
+        env,
+        `INSERT INTO accounts(
+            workspace_id,
+            name,
+            account_type,
+            opening_balance,
+            current_balance,
+            created_at
+        )
+        VALUES(?,?,?,?,?,?)`,
+        [
+            WORKSPACE_ID,
+            body.name.trim(),
+            body.account_type,
+            balance,
+            balance,
+            new Date().toISOString()
+        ]
+    );
+
+    return ok(result);
 
 }
 
