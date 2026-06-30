@@ -3,6 +3,7 @@ import { ping } from "./api/ping.js";
 import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 import { createIncome } from "./api/income.js";
+import { createExpense } from "./api/expense.js";
 
 
 import {getAccounts,createAccount,deleteAccount} from "./api/accounts.js";
@@ -40,6 +41,15 @@ export async function router(request, env)
     {
         if (request.method === "POST")
             return createIncome(request, env);
+    }
+
+
+    if (url.pathname === "/api/expense") 
+    {
+
+        if (request.method === "POST")
+            return createExpense(request, env);
+
     }
             
 
