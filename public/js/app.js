@@ -46,6 +46,7 @@ async function loadAccounts(){
 
 }
 
+
 document.getElementById("btnNewAccount").onclick = openModal;
 
 document.getElementById("btnCancelAccount").onclick = closeModal;
