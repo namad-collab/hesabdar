@@ -1,7 +1,12 @@
 import { error } from "./utils.js";
 import { ping } from "./api/ping.js";
-import { getAccounts, createAccount } from "./api/accounts.js";
 import { setup } from "./api/setup.js";
+
+import {
+    getAccounts,
+    createAccount,
+    deleteAccount
+} from "./api/accounts.js";
 
 export async function router(request, env) {
 
