@@ -1,4 +1,5 @@
 import { run } from "../db.js";
+import { increaseBalance } from "./accountService.js";
 
 export async function addIncome(env, workspaceId, data) {
 
@@ -41,16 +42,11 @@ export async function addIncome(env, workspaceId, data) {
     );
 
     // افزایش موجودی حساب
-    await run(
-        env,
-        `UPDATE accounts
-         SET current_balance=current_balance+?
-         WHERE id=? AND workspace_id=?`,
-        [
-            data.amount,
-            data.account_id,
-            workspaceId
-        ]
+   await increaseBalance(
+    env,
+    workspaceId,
+    data.account_id,
+    data.amount
     );
 
 }
