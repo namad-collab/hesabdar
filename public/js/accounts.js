@@ -1,4 +1,7 @@
-async function loadAccounts() {
+import { api } from "./api.js";
+import { loadDashboard } from "./dashboard.js";
+
+export async function loadAccounts() {
 
     try {
 

@@ -1,4 +1,6 @@
-async function loadDashboard() {
+import { api } from "./api.js";
+
+export async function loadDashboard() {
 
     try {
 

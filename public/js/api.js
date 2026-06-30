@@ -1,4 +1,4 @@
-const api = {
+export const api = {
 
     async get(url) {
 

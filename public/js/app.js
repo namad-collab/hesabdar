@@ -155,7 +155,10 @@
 
 // }
 
-import { fillAccounts } from "./accounts.js";
+import { loadAccounts, fillAccounts } from "./accounts.js";
+import { loadDashboard } from "./dashboard.js";
+import { api } from "./api.js";
+
 
 window.onload = async () => {
 
