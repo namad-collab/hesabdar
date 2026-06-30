@@ -23,19 +23,24 @@ async function loadAccounts(){
 
     j.data.forEach(a=>{
 
-        tbody.innerHTML+=`
-
+        tbody.innerHTML += `
         <tr>
 
-            <td>${a.name}</td>
+        <td>${a.name}</td>
 
-            <td>${a.account_type}</td>
+        <td>${a.account_type}</td>
 
-            <td>${a.current_balance.toLocaleString("fa-IR")}</td>
+        <td>${a.current_balance.toLocaleString("fa-IR")}</td>
+
+        <td>
+        <button onclick="deleteAccount(${a.id})">
+        حذف
+        </button>
+        </td>
 
         </tr>
-
         `;
+
 
     });
 
@@ -78,6 +83,28 @@ document.getElementById("btnNewAccount").onclick = async () => {
     }
 
 };
+
+window.deleteAccount = async function(id){
+
+    if(!confirm("حذف شود؟"))
+        return;
+
+    await fetch("/api/accounts",{
+
+        method:"DELETE",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({id})
+
+    });
+
+    loadAccounts();
+
+}
+
 
 ping();
 loadAccounts();

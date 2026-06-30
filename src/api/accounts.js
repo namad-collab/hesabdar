@@ -2,6 +2,12 @@ import { ok, error } from "../utils.js";
 import { query, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
 
+import {
+    getAccounts,
+    createAccount,
+    deleteAccount
+} from "./api/accounts.js";
+
 const WORKSPACE_ID = 1;
 
 export async function getAccounts(env) {
@@ -28,7 +34,30 @@ export async function createAccount(request, env) {
 
     const body = await request.json();
 
-    return ok(body);
+    return ok({
+        message: "حساب با موفقیت ایجاد شد.",
+        id: result.meta.last_row_id
+    });
 
 }
+
+export async function deleteAccount(request, env) {
+
+    const { id } = await request.json();
+
+    await run(
+        env,
+        `DELETE FROM accounts
+         WHERE id=?
+         AND workspace_id=?`,
+        [id, WORKSPACE_ID]
+    );
+
+    return ok({
+        message: "حساب حذف شد."
+    });
+
+}
+
+
 

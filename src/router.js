@@ -21,6 +21,9 @@ export async function router(request, env) {
         if (request.method === "POST")
             return createAccount(request, env);
 
+        if (request.method === "DELETE")
+            return deleteAccount(request, env);
+
     }
 
     return error("API Not Found",404);
