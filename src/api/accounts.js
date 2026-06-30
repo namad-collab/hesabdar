@@ -23,6 +23,7 @@ export async function getAccounts(env) {
             is_active
         FROM accounts
         WHERE workspace_id=?
+        AND is_active=1
         ORDER BY id DESC`,
         [WORKSPACE_ID]
     );
@@ -47,9 +48,10 @@ export async function deleteAccount(request, env) {
 
     await run(
         env,
-        `DELETE FROM accounts
-         WHERE id=?
-         AND workspace_id=?`,
+        `UPDATE accounts
+        SET is_active=0
+        WHERE id=?
+        AND workspace_id=?`,
         [id, WORKSPACE_ID]
     );
 

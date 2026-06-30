@@ -46,43 +46,67 @@ async function loadAccounts(){
 
 }
 
-document.getElementById("btnNewAccount").onclick = async () => {
+document.getElementById("btnNewAccount").onclick = openModal;
 
-    const name = prompt("نام حساب");
+document.getElementById("btnCancelAccount").onclick = closeModal;
 
-    if (!name || !name.trim()) return;
 
-    try {
+document.getElementById("btnSaveAccount").onclick = async ()=>{
 
-        const response = await fetch("/api/accounts", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: name.trim(),
-                account_type: "BANK",
-                opening_balance: 0
-            })
-        });
+    const name=document.getElementById("accName").value.trim();
 
-        const result = await response.json();
+    if(!name){
 
-        if (!result.success) {
-            alert(result.message);
-            return;
-        }
+        alert("نام حساب را وارد کنید.");
 
-        await loadAccounts();
-
-    } catch (err) {
-
-        console.error(err);
-        alert("خطا در ارتباط با سرور");
+        return;
 
     }
 
+    const account_type=document.getElementById("accType").value;
+
+    const opening_balance=
+        Number(document.getElementById("accBalance").value);
+
+    const r=await fetch("/api/accounts",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            name,
+            account_type,
+            opening_balance
+
+        })
+
+    });
+
+    const j=await r.json();
+
+    if(!j.success){
+
+        alert(j.message);
+
+        return;
+
+    }
+
+    closeModal();
+
+    document.getElementById("accName").value="";
+
+    document.getElementById("accBalance").value=0;
+
+    loadAccounts();
+
 };
+
+
 
 window.deleteAccount = async function(id){
 
@@ -108,3 +132,15 @@ window.deleteAccount = async function(id){
 
 ping();
 loadAccounts();
+
+function openModal(){
+
+    document.getElementById("modal").classList.remove("hidden");
+
+}
+
+function closeModal(){
+
+    document.getElementById("modal").classList.add("hidden");
+
+}
