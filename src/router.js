@@ -1,6 +1,8 @@
 import { error } from "./utils.js";
 import { ping } from "./api/ping.js";
 import { setup } from "./api/setup.js";
+import { getDashboard } from "./api/dashboard.js";
+
 
 import {
     getAccounts,
@@ -28,6 +30,11 @@ export async function router(request, env) {
 
         if (request.method === "DELETE")
             return deleteAccount(request, env);
+        
+        if (url.pathname === "/api/dashboard") {
+            return getDashboard(env);
+
+}
 
     }
 
