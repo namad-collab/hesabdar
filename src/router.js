@@ -10,7 +10,8 @@ import {
     deleteAccount
 } from "./api/accounts.js";
 
-export async function router(request, env) {
+export async function router(request, env) 
+{
 
     const url = new URL(request.url);
 
@@ -20,7 +21,8 @@ export async function router(request, env) {
     if (url.pathname === "/api/setup")
         return setup(request, env);
 
-    if (url.pathname === "/api/accounts") {
+    if (url.pathname === "/api/accounts") 
+    {
 
         if (request.method === "GET")
             return getAccounts(env);
@@ -31,10 +33,9 @@ export async function router(request, env) {
         if (request.method === "DELETE")
             return deleteAccount(request, env);
         
-        if (url.pathname === "/api/dashboard") {
+        if (url.pathname === "/api/dashboard")
             return getDashboard(env);
 
-}
 
     }
 
