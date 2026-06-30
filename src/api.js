@@ -1,5 +1,7 @@
 import { ok, error } from "./utils.js";
 import { query, first, run } from "./db.js";
+import { WORKSPACE_ID } from "../config.js";
+
 export async function api(request, env) {
 
     const url = new URL(request.url);

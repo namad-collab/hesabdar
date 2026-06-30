@@ -1,7 +1,8 @@
 import { ok, error } from "../utils.js";
 import { query, run } from "../db.js";
+import { WORKSPACE_ID } from "../config.js";
 
-const WORKSPACE_ID = 2;
+const WORKSPACE_ID = 1;
 
 export async function getAccounts(env) {
 
@@ -27,30 +28,7 @@ export async function createAccount(request, env) {
 
     const body = await request.json();
 
-    const balance = Number(body.opening_balance || 0);
-
-    const result = await run(
-        env,
-        `INSERT INTO accounts(
-            workspace_id,
-            name,
-            account_type,
-            opening_balance,
-            current_balance,
-            created_at
-        )
-        VALUES(?,?,?,?,?,?)`,
-        [
-            WORKSPACE_ID,
-            body.name.trim(),
-            body.account_type,
-            balance,
-            balance,
-            new Date().toISOString()
-        ]
-    );
-
-    return ok(result);
+    return ok(body);
 
 }
 
