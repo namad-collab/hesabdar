@@ -1,3 +1,11 @@
+function faToEn(str) {
+
+    return str
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+}
+
 export function now() {
 
     const date = new Date();
@@ -13,9 +21,17 @@ export function now() {
 
     const parts = formatter.formatToParts(date);
 
-    const year = Number(parts.find(p => p.type === "year").value);
-    const month = Number(parts.find(p => p.type === "month").value);
-    const day = Number(parts.find(p => p.type === "day").value);
+    const year = Number(
+        faToEn(parts.find(p => p.type === "year").value)
+    );
+
+    const month = Number(
+        faToEn(parts.find(p => p.type === "month").value)
+    );
+
+    const day = Number(
+        faToEn(parts.find(p => p.type === "day").value)
+    );
 
     return {
 
@@ -25,7 +41,9 @@ export function now() {
             `${year}/${String(month).padStart(2,"0")}/${String(day).padStart(2,"0")}`,
 
         sh_year: year,
+
         sh_month: month,
+
         sh_day: day
 
     };
