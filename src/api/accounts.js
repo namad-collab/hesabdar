@@ -1,7 +1,7 @@
 import { ok, error } from "../utils.js";
 import { query, run } from "../db.js";
 
-const WORKSPACE_ID = 1;
+const WORKSPACE_ID = 2;
 
 export async function getAccounts(env) {
 
