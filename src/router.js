@@ -4,11 +4,7 @@ import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 
 
-import {
-    getAccounts,
-    createAccount,
-    deleteAccount
-} from "./api/accounts.js";
+import {getAccounts,createAccount,deleteAccount} from "./api/accounts.js";
 
 export async function router(request, env) 
 {
@@ -22,22 +18,23 @@ export async function router(request, env)
         return setup(request, env);
 
     if (url.pathname === "/api/accounts") 
-    {
+        {
+            if (request.method === "GET")
+                return getAccounts(env);
 
-        if (request.method === "GET")
-            return getAccounts(env);
+            if (request.method === "POST")
+                return createAccount(request, env);
 
-        if (request.method === "POST")
-            return createAccount(request, env);
+            if (request.method === "DELETE")
+                return deleteAccount(request, env);
+        }
 
-        if (request.method === "DELETE")
-            return deleteAccount(request, env);
         
-        if (url.pathname === "/api/dashboard")
-            return getDashboard(env);
-
-
+    if (url.pathname === "/api/dashboard")
+    {
+        return getDashboard(env);
     }
+            
 
     return error("API Not Found",404);
 
