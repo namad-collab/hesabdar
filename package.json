@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "wrangler": "^4.24.0"
+  },
+  "dependencies": {
+    "jalaali-js": "^2.0.0"
   }
 }

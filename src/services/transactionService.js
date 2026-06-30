@@ -1,10 +1,12 @@
 import { run } from "../db.js";
 import { increaseBalance } from "./accountService.js";
 import { decreaseBalance } from "./accountService.js";
+import { now } from "./dateService.js";
+
 
 export async function addExpense(env, workspaceId, data) {
 
-    const now = new Date().toISOString();
+    const d = now();
 
     // ثبت تراکنش
     await run(
@@ -33,12 +35,12 @@ export async function addExpense(env, workspaceId, data) {
             data.expense_category_id || null,
             data.amount,
             data.description || "",
-            "",
-            0,
-            0,
-            0,
-            now,
-            now
+            d.shamsi,
+            d.sh_year,
+            d.sh_month,
+            d.sh_day,
+            d.gregorian,
+            d.gregorian
         ]
     );
 
@@ -54,7 +56,7 @@ export async function addExpense(env, workspaceId, data) {
 
 export async function addIncome(env, workspaceId, data) {
 
-    const now = new Date().toISOString();
+    const d = now();
 
     // ثبت تراکنش
     await run(
@@ -83,12 +85,12 @@ export async function addIncome(env, workspaceId, data) {
             data.income_source_id || null,
             data.amount,
             data.description || "",
-            "",
-            0,
-            0,
-            0,
-            now,
-            now
+            d.shamsi,
+            d.sh_year,
+            d.sh_month,
+            d.sh_day,
+            d.gregorian,
+            d.gregorian
         ]
     );
 

@@ -155,11 +155,15 @@
 
 // }
 
+import { fillAccounts } from "./accounts.js";
+
 window.onload = async () => {
 
     await loadDashboard();
 
     await loadAccounts();
+
+    await fillAccounts("incomeAccount");
 
     document.getElementById("btnNewAccount").onclick = async () => {
 
@@ -189,5 +193,45 @@ window.onload = async () => {
         }
 
     };
+
+};
+
+
+document.getElementById("btnIncome").onclick = async ()=>{
+
+    const body = {
+
+        account_id:Number(
+            document.getElementById("incomeAccount").value
+        ),
+
+        amount:Number(
+            document.getElementById("incomeAmount").value
+        ),
+
+        description:
+            document.getElementById("incomeDescription").value
+
+    };
+
+    const r = await fetch("/api/income",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(body)
+
+    });
+
+    const j = await r.json();
+
+    alert(j.data?.message || j.message);
+
+    await loadDashboard();
+
+    await loadAccounts();
 
 };

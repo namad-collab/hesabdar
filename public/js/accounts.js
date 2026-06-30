@@ -53,3 +53,25 @@ window.deleteAccount = async function (id) {
     }
 
 }
+
+
+export async function fillAccounts(selectId){
+
+    const r = await fetch("/api/accounts");
+
+    const j = await r.json();
+
+    const select = document.getElementById(selectId);
+
+    select.innerHTML = "";
+
+    j.data.forEach(a=>{
+
+        select.innerHTML +=
+        `<option value="${a.id}">
+            ${a.name}
+        </option>`;
+
+    });
+
+}
