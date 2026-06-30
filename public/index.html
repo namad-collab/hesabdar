@@ -3,12 +3,12 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>حسابدار</title>
+    <title>حسابدار</title>
 
-<link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 
 </head>
 
@@ -20,31 +20,43 @@
 
         <h2>حسابدار</h2>
 
-        <nav>
+        <ul>
 
-            <a class="active">داشبورد</a>
+            <li class="active">🏠 داشبورد</li>
 
-            <a>حساب ها</a>
+            <li>💳 حساب ها</li>
 
-            <a>ثبت تراکنش</a>
+            <li>💰 درآمدها</li>
 
-            <a>گزارشات</a>
+            <li>💸 هزینه ها</li>
 
-            <a>تنظیمات</a>
+            <li>🔄 انتقال</li>
 
-        </nav>
+            <li>📊 گزارشات</li>
+
+            <li>⚙ تنظیمات</li>
+
+        </ul>
 
     </aside>
 
-    <main>
+    <main class="content">
 
         <header>
 
-            <h1>داشبورد</h1>
+            <h2>
 
-            <button id="btnPing">
-                تست ارتباط
-            </button>
+                داشبورد
+
+            </h2>
+
+            <div>
+
+                نسخه
+
+                <span id="lblVersion">...</span>
+
+            </div>
 
         </header>
 
@@ -54,7 +66,7 @@
 
                 <h3>موجودی کل</h3>
 
-                <span id="balance">0</span>
+                <div id="lblBalance">0</div>
 
             </div>
 
@@ -62,103 +74,73 @@
 
                 <h3>تعداد حساب ها</h3>
 
-                <span id="accounts">0</span>
+                <div id="lblAccounts">0</div>
 
             </div>
 
             <div class="card">
 
-                <h3>نسخه</h3>
+                <h3>درآمد امروز</h3>
 
-                <span id="version">-</span>
+                <div id="lblIncomeToday">0</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>هزینه امروز</h3>
+
+                <div id="lblExpenseToday">0</div>
 
             </div>
 
         </section>
 
-        <hr>
+        <section class="panel">
 
-            <h2>حساب‌ها</h2>
+            <div class="panel-header">
 
-            <button id="btnNewAccount">
-            افزودن حساب
-            </button>
+                <h3>حساب ها</h3>
+
+                <button id="btnNewAccount">
+
+                    + حساب جدید
+
+                </button>
+
+            </div>
 
             <table id="accountsTable">
 
-            <thead>
+                <thead>
 
-            <tr>
+                <tr>
 
-            <th>نام</th>
+                    <th>نام حساب</th>
 
-            <th>نوع</th>
+                    <th>نوع</th>
 
-            <th>موجودی</th>
+                    <th>موجودی</th>
 
-            </tr>
+                </tr>
 
-            </thead>
+                </thead>
 
-            <tbody></tbody>
+                <tbody>
+
+                </tbody>
 
             </table>
 
-         
-
-        <div id="accountsContainer"></div> 
-
-        <pre id="result"></pre>
+        </section>
 
     </main>
 
 </div>
 
-<!--********************* modal **************************-->
-
-<div id="modal" class="modal hidden">
-
-    <div class="modal-box">
-
-        <h2>حساب جدید</h2>
-
-        <label>نام حساب</label>
-
-        <input id="accName" type="text">
-
-        <label>نوع حساب</label>
-
-        <select id="accType">
-
-            <option value="BANK">بانکی</option>
-            <option value="CASH">نقدی</option>
-            <option value="CARD">کارت</option>
-
-        </select>
-
-        <label>موجودی اولیه (ریال)</label>
-
-        <input id="accBalance" type="number" value="0">
-
-        <div class="modal-buttons">
-
-            <button id="btnSaveAccount">ثبت</button>
-
-            <button id="btnCancelAccount">انصراف</button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-
-
-
-
-
+<script src="/js/api.js"></script>
+<script src="/js/accounts.js"></script>
+<script src="/js/dashboard.js"></script>
 <script src="/js/app.js"></script>
 
 </body>
