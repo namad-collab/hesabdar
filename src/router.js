@@ -2,6 +2,7 @@ import { error } from "./utils.js";
 import { ping } from "./api/ping.js";
 import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
+import { createIncome } from "./api/income.js";
 
 
 import {getAccounts,createAccount,deleteAccount} from "./api/accounts.js";
@@ -29,10 +30,16 @@ export async function router(request, env)
                 return deleteAccount(request, env);
         }
 
-        
+
     if (url.pathname === "/api/dashboard")
     {
         return getDashboard(env);
+    }
+
+    if (url.pathname === "/api/income") 
+    {
+        if (request.method === "POST")
+            return createIncome(request, env);
     }
             
 
