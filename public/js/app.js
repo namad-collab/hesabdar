@@ -134,6 +134,15 @@ window.deleteAccount = async function(id){
 ping();
 loadAccounts();
 
+
+window.onload = async () => {
+
+    await loadDashboard();
+
+    await loadAccounts();
+
+};
+
 function openModal(){
 
     document.getElementById("modal").classList.remove("hidden");
