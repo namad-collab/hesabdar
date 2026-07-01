@@ -30,32 +30,47 @@ function showIncomeModal(){
 
     openModal("ثبت درآمد",`
 
-        <div class="form">
+<div class="form">
 
-            <label>حساب</label>
+    <label>حساب</label>
 
-            <select id="incomeAccount"></select>
+    <select id="incomeAccount"></select>
 
-            <label>مبلغ</label>
+    <label>مبلغ</label>
 
-            <input
-                id="incomeAmount"
-                type="number">
+    <input
+        id="incomeAmount"
+        type="number"
+        value="0">
 
-            <label>شرح</label>
+    <label>شرح</label>
 
-            <input
-                id="incomeDescription">
+    <input
+        id="incomeDescription">
 
-            <br><br>
+    <div class="modal-footer">
 
-            <button id="btnSaveIncome">
-                ذخیره
-            </button>
+        <button
+            class="btn-secondary"
+            onclick="document.getElementById('btnCloseModal').click()">
 
-        </div>
+            انصراف
 
-    `);
+        </button>
+
+        <button
+            class="btn-success"
+            id="btnSaveIncome">
+
+            ذخیره
+
+        </button>
+
+    </div>
+
+</div>
+
+`);
 
     fillAccounts("incomeAccount");
 
@@ -102,40 +117,56 @@ function showAccountModal(){
 
     openModal("حساب جدید",`
 
-        <div class="form">
+<div class="form">
 
-            <label>نام حساب</label>
+<label>نام حساب</label>
 
-            <input
-                id="accName"
-                placeholder="مثلاً بانک ملت">
+<input
+id="accName"
+placeholder="مثلاً بانک ملت">
 
-            <label>نوع حساب</label>
+<label>نوع حساب</label>
 
-            <select id="accType">
+<select id="accType">
 
-                <option value="BANK">بانک</option>
-                <option value="CASH">نقد</option>
-                <option value="CARD">کارت</option>
+<option value="BANK">بانک</option>
 
-            </select>
+<option value="CARD">کارت</option>
 
-            <label>موجودی اولیه</label>
+<option value="CASH">نقد</option>
 
-            <input
-                id="accBalance"
-                type="number"
-                value="0">
+</select>
 
-            <br><br>
+<label>موجودی اولیه</label>
 
-            <button id="btnSaveAccount">
-                ذخیره
-            </button>
+<input
+id="accBalance"
+type="number"
+value="0">
 
-        </div>
+<div class="modal-footer">
 
-    `);
+<button
+class="btn-secondary"
+onclick="document.getElementById('btnCloseModal').click()">
+
+انصراف
+
+</button>
+
+<button
+class="btn-success"
+id="btnSaveAccount">
+
+ذخیره
+
+</button>
+
+</div>
+
+</div>
+
+`);
 
     document
         .getElementById("btnSaveAccount")
