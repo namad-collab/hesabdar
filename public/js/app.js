@@ -21,6 +21,10 @@ window.onload = async () => {
     .getElementById("btnIncomeModal")
     .onclick=showIncomeModal;
 
+    document
+    .getElementById("btnExpenseModal")
+    .onclick = showExpenseModal;
+
 
 
 };
@@ -190,6 +194,94 @@ async function saveAccount(){
 
             opening_balance:
                 Number(document.getElementById("accBalance").value)
+
+        });
+
+        closeModal();
+
+        await loadDashboard();
+
+        await loadAccounts();
+
+    }
+    catch(e){
+
+        alert(e.message);
+
+    }
+
+}
+
+
+function showExpenseModal(){
+
+    openModal("ثبت هزینه",`
+
+    <div class="form">
+
+        <label>حساب</label>
+
+        <select id="expenseAccount"></select>
+
+        <label>مبلغ</label>
+
+        <input
+            id="expenseAmount"
+            type="number"
+            value="0">
+
+        <label>شرح</label>
+
+        <input
+            id="expenseDescription">
+
+        <div class="modal-footer">
+
+            <button
+                class="btn-secondary"
+                onclick="document.getElementById('btnCloseModal').click()">
+
+                انصراف
+
+            </button>
+
+            <button
+                class="btn-success"
+                id="btnSaveExpense">
+
+                ذخیره
+
+            </button>
+
+        </div>
+
+    </div>
+
+    `);
+
+    fillAccounts("expenseAccount");
+
+    document
+        .getElementById("btnSaveExpense")
+        .onclick = saveExpense;
+
+}
+
+
+async function saveExpense(){
+
+    try{
+
+        await api.post("/api/expense",{
+
+            account_id:
+                Number(document.getElementById("expenseAccount").value),
+
+            amount:
+                Number(document.getElementById("expenseAmount").value),
+
+            description:
+                document.getElementById("expenseDescription").value
 
         });
 
