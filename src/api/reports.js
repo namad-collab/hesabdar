@@ -1,38 +1,28 @@
-import { ok } from "../utils.js";
-import { query } from "../db.js";
+import { ok,error } from "../utils.js";
 import { WORKSPACE_ID } from "../config.js";
+import * as reports from "../services/reportService.js";
 
-export async function getTransactions(env) {
+export async function getReports(request,env){
 
-    const result = await query(
-        env,
-        `
-        SELECT
+    const url=new URL(request.url);
 
-            t.id,
+    const type=url.searchParams.get("type");
 
-            t.shamsi_date,
+    switch(type){
 
-            t.type,
+        case "transactions":
 
-            a.name account_name,
+            return ok(
+                await reports.transactions(
+                    env,
+                    WORKSPACE_ID
+                )
+            );
 
-            t.amount,
+        default:
 
-            t.description
+            return error("گزارش نامعتبر است.");
 
-        FROM transactions t
-
-        JOIN accounts a
-            ON a.id=t.account_id
-
-        WHERE t.workspace_id=?
-
-        ORDER BY t.id DESC
-        `,
-        [WORKSPACE_ID]
-    );
-
-    return ok(result.results);
+    }
 
 }
