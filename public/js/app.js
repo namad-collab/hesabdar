@@ -2,6 +2,7 @@ import { loadAccounts, fillAccounts } from "./accounts.js";
 import { loadDashboard } from "./dashboard.js";
 import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
+import { loadTransactions } from "./reports.js";
 
 
 
@@ -11,6 +12,7 @@ window.onload = async () => {
     await loadDashboard();
 
     await loadAccounts();
+    await loadTransactions();
 
 
     document
@@ -108,8 +110,8 @@ async function saveIncome(){
         closeModal();
 
         await loadDashboard();
-
         await loadAccounts();
+        await loadTransactions();
 
     }
     catch(e){
@@ -204,8 +206,8 @@ async function saveAccount(){
         closeModal();
 
         await loadDashboard();
-
         await loadAccounts();
+        await loadTransactions();
 
     }
     catch(e){
@@ -292,8 +294,8 @@ async function saveExpense(){
         closeModal();
 
         await loadDashboard();
-
         await loadAccounts();
+        await loadTransactions();
 
     }
     catch(e){
@@ -388,8 +390,8 @@ async function saveTransfer(){
         closeModal();
 
         await loadDashboard();
-
         await loadAccounts();
+        await loadTransactions();
 
     }
     catch(e){
