@@ -82,6 +82,12 @@ function initReportEvents() {
 
     const txt = document.getElementById("txtSearchTransaction");
 
+    const btnFilter =
+    document.getElementById("btnFilter");
+
+    if(btnFilter)
+        btnFilter.onclick = filterTransactions;
+
     if (txt)
         txt.onkeyup = filterTransactions;
 
@@ -107,27 +113,56 @@ function initReportEvents() {
 
 }
 
-function filterTransactions() {
+function filterTransactions(){
 
     const search =
-        (document.getElementById("txtSearchTransaction")?.value || "")
-            .toLowerCase();
+        document.getElementById("txtSearchTransaction")
+        .value
+        .toLowerCase();
 
     const type =
-        document.getElementById("cmbType")?.value || "";
+        document.getElementById("cmbType")
+        .value;
 
-    const result = transactions.filter(t => {
+    const from =
+        document.getElementById("fromDate")
+        .value;
 
-        if (type && t.type !== type)
+    const to =
+        document.getElementById("toDate")
+        .value;
+
+    const result = transactions.filter(t=>{
+
+        if(type && t.type!==type)
             return false;
 
-        const text = (
-            (t.account ?? "") +
-            (t.description ?? "") +
-            (t.shamsi_date ?? "")
+        const text=(
+
+            (t.account??"")+
+
+            (t.description??"")
+
         ).toLowerCase();
 
-        return text.includes(search);
+        if(search && !text.includes(search))
+            return false;
+
+        if(from){
+
+            if(t.gregorian_date.substring(0,10)<from)
+                return false;
+
+        }
+
+        if(to){
+
+            if(t.gregorian_date.substring(0,10)>to)
+                return false;
+
+        }
+
+        return true;
 
     });
 

@@ -7,17 +7,19 @@ export async function transactions(env, workspaceId) {
         `
         SELECT
 
-            t.id,
+        t.id,
 
-            t.shamsi_date,
+        t.shamsi_date,
 
-            t.type,
+        t.gregorian_date,
 
-            a.name account,
+        t.type,
 
-            t.amount,
+        a.name account,
 
-            t.description
+        t.amount,
+
+        t.description
 
         FROM transactions t
 

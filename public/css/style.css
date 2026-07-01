@@ -382,3 +382,21 @@ th,td{
     border-radius:6px;
 
 }
+
+.toolbar label{
+
+    font-size:13px;
+
+    color:#666;
+
+}
+
+.toolbar input[type=date]{
+
+    padding:8px;
+
+    border:1px solid #ddd;
+
+    border-radius:6px;
+
+}
