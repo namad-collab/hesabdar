@@ -14,34 +14,11 @@ window.onload = async () => {
 
     await fillAccounts("incomeAccount");
 
-    document.getElementById("btnNewAccount").onclick = async () => {
+    document
+    .getElementById("btnNewAccount")
+    .onclick = showAccountModal;
 
-        const name = prompt("نام حساب");
-
-        if (!name)
-            return;
-
-        try {
-
-            await api.post("/api/accounts", {
-
-                name,
-                account_type: "BANK",
-                opening_balance: 0
-
-            });
-
-            await loadDashboard();
-
-            await loadAccounts();
-
-        } catch (e) {
-
-            alert(e.message);
-
-        }
-
-    };
+    
 
 };
 
@@ -116,6 +93,88 @@ async function saveIncome(){
     }
 
 }
+
+
+function showAccountModal(){
+
+    openModal("حساب جدید",`
+
+        <div class="form">
+
+            <label>نام حساب</label>
+
+            <input
+                id="accName"
+                placeholder="مثلاً بانک ملت">
+
+            <label>نوع حساب</label>
+
+            <select id="accType">
+
+                <option value="BANK">بانک</option>
+                <option value="CASH">نقد</option>
+                <option value="CARD">کارت</option>
+
+            </select>
+
+            <label>موجودی اولیه</label>
+
+            <input
+                id="accBalance"
+                type="number"
+                value="0">
+
+            <br><br>
+
+            <button id="btnSaveAccount">
+                ذخیره
+            </button>
+
+        </div>
+
+    `);
+
+    document
+        .getElementById("btnSaveAccount")
+        .onclick = saveAccount;
+
+}
+
+
+
+async function saveAccount(){
+
+    try{
+
+        await api.post("/api/accounts",{
+
+            name:
+                document.getElementById("accName").value,
+
+            account_type:
+                document.getElementById("accType").value,
+
+            opening_balance:
+                Number(document.getElementById("accBalance").value)
+
+        });
+
+        closeModal();
+
+        await loadDashboard();
+
+        await loadAccounts();
+
+    }
+    catch(e){
+
+        alert(e.message);
+
+    }
+
+}
+
+
 
 document
 .getElementById("btnIncomeModal")
