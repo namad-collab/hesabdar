@@ -4,6 +4,7 @@ import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 import { createIncome } from "./api/income.js";
 import { createExpense } from "./api/expense.js";
+import { createTransfer } from "./api/transfer.js";
 
 
 import {getAccounts,createAccount,deleteAccount} from "./api/accounts.js";
@@ -49,6 +50,14 @@ export async function router(request, env)
 
         if (request.method === "POST")
             return createExpense(request, env);
+
+    }
+
+
+    if (url.pathname === "/api/transfer") {
+
+        if (request.method === "POST")
+            return createTransfer(request, env);
 
     }
             
