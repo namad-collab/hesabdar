@@ -12,13 +12,16 @@ window.onload = async () => {
 
     await loadAccounts();
 
-    await fillAccounts("incomeAccount");
 
     document
     .getElementById("btnNewAccount")
     .onclick = showAccountModal;
 
-    
+    document
+    .getElementById("btnIncomeModal")
+    .onclick=showIncomeModal;
+
+
 
 };
 
@@ -176,6 +179,3 @@ async function saveAccount(){
 
 
 
-document
-.getElementById("btnIncomeModal")
-.onclick=showIncomeModal;
