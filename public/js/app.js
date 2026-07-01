@@ -25,6 +25,10 @@ window.onload = async () => {
     .getElementById("btnExpenseModal")
     .onclick = showExpenseModal;
 
+    document
+    .getElementById("btnTransferModal")
+    .onclick = showTransferModal;
+
 
 
 };
@@ -299,6 +303,103 @@ async function saveExpense(){
     }
 
 }
+
+
+function showTransferModal(){
+
+    openModal("انتقال بین حساب‌ها",`
+
+    <div class="form">
+
+        <label>حساب مبدا</label>
+
+        <select id="transferFrom"></select>
+
+        <label>حساب مقصد</label>
+
+        <select id="transferTo"></select>
+
+        <label>مبلغ</label>
+
+        <input
+            id="transferAmount"
+            type="number"
+            value="0">
+
+        <label>شرح</label>
+
+        <input
+            id="transferDescription">
+
+        <div class="modal-footer">
+
+            <button
+                class="btn-secondary"
+                onclick="document.getElementById('btnCloseModal').click()">
+
+                انصراف
+
+            </button>
+
+            <button
+                class="btn-success"
+                id="btnSaveTransfer">
+
+                انتقال
+
+            </button>
+
+        </div>
+
+    </div>
+
+    `);
+
+    fillAccounts("transferFrom");
+    fillAccounts("transferTo");
+
+    document
+        .getElementById("btnSaveTransfer")
+        .onclick = saveTransfer;
+
+}
+
+
+async function saveTransfer(){
+
+    try{
+
+        await api.post("/api/transfer",{
+
+            from_account_id:
+                Number(document.getElementById("transferFrom").value),
+
+            to_account_id:
+                Number(document.getElementById("transferTo").value),
+
+            amount:
+                Number(document.getElementById("transferAmount").value),
+
+            description:
+                document.getElementById("transferDescription").value
+
+        });
+
+        closeModal();
+
+        await loadDashboard();
+
+        await loadAccounts();
+
+    }
+    catch(e){
+
+        alert(e.message);
+
+    }
+
+}
+
 
 
 
