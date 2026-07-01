@@ -205,8 +205,6 @@ th,td{
 
     background:rgba(0,0,0,.45);
 
-    display:flex;
-
     justify-content:center;
 
     align-items:center;
@@ -262,5 +260,17 @@ th,td{
 .modal-body{
 
     padding:20px;
+
+}
+
+.modal.show{
+
+    display:flex;
+
+}
+
+.modal.hidden{
+
+    display:none;
 
 }

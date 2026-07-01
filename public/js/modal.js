@@ -4,15 +4,21 @@ export function openModal(title, html){
 
     document.getElementById("modalBody").innerHTML = html;
 
-    document.getElementById("modal")
-        .classList.remove("hidden");
+    const m = document.getElementById("modal");
+
+    m.classList.remove("hidden");
+
+    m.classList.add("show");
 
 }
 
 export function closeModal(){
 
-    document.getElementById("modal")
-        .classList.add("hidden");
+    const m = document.getElementById("modal");
+
+    m.classList.remove("show");
+
+    m.classList.add("hidden");
 
 }
 
