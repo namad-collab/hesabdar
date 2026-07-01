@@ -1,21 +1,16 @@
 import { api } from "./api.js";
+
 let transactions = [];
 
 export async function loadTransactions() {
 
     try {
 
-        const data = await api.get(
-            "/api/reports?type=transactions"
-        );
-        transactions = data;
-
-        const tbody =
-            document.querySelector("#transactionsTable tbody");
-
-        tbody.innerHTML = "";
+        transactions = await api.get("/api/reports?type=transactions");
 
         renderTransactions(transactions);
+
+        initReportEvents();
 
     }
     catch (e) {
@@ -26,109 +21,113 @@ export async function loadTransactions() {
 
 }
 
+function renderTransactions(list) {
 
-function renderTransactions(data){
+    const tbody = document.querySelector("#transactionsTable tbody");
 
-    const tbody =
-        document.querySelector("#transactionsTable tbody");
+    tbody.innerHTML = "";
 
-    tbody.innerHTML="";
+    list.forEach(t => {
 
-    data.forEach(t=>{
+        let type = "";
 
-        let type=t.type;
-
-        switch(type){
+        switch (t.type) {
 
             case "INCOME":
-                type="💰 درآمد";
+                type = "💰 درآمد";
                 break;
 
             case "EXPENSE":
-                type="💸 هزینه";
+                type = "💸 هزینه";
                 break;
 
             case "TRANSFER_OUT":
-                type="↗ انتقال";
+                type = "↗ انتقال";
                 break;
 
             case "TRANSFER_IN":
-                type="↙ دریافت";
+                type = "↙ دریافت";
                 break;
+
+            case "ADJUSTMENT":
+                type = "⚙ اصلاح";
+                break;
+
+            default:
+                type = t.type;
 
         }
 
-        tbody.innerHTML +=`
-
+        tbody.innerHTML += `
         <tr>
 
-        <td>${t.shamsi_date}</td>
+            <td>${t.shamsi_date}</td>
 
-        <td>${type}</td>
+            <td>${type}</td>
 
-        <td>${t.account}</td>
+            <td>${t.account}</td>
 
-        <td>${Number(t.amount).toLocaleString("fa-IR")}</td>
+            <td>${Number(t.amount).toLocaleString("fa-IR")}</td>
 
-        <td>${t.description ?? ""}</td>
+            <td>${t.description ?? ""}</td>
 
         </tr>
-
         `;
 
     });
 
 }
 
+function initReportEvents() {
 
-window.onload = ()=>{
+    const txt = document.getElementById("txtSearchTransaction");
 
-    document
-    .getElementById("txtSearchTransaction")
-    .onkeyup = filterTransactions;
+    if (txt)
+        txt.onkeyup = filterTransactions;
 
-    document
-    .getElementById("cmbType")
-    .onchange = filterTransactions;
+    const cmb = document.getElementById("cmbType");
 
-};
+    if (cmb)
+        cmb.onchange = filterTransactions;
 
-function filterTransactions(){
+    const btn = document.getElementById("btnRefreshTransactions");
 
-    const text =
-        document
-        .getElementById("txtSearchTransaction")
-        .value
-        .toLowerCase();
+    if (btn)
+        btn.onclick = async () => {
+
+            if (txt)
+                txt.value = "";
+
+            if (cmb)
+                cmb.value = "";
+
+            await loadTransactions();
+
+        };
+
+}
+
+function filterTransactions() {
+
+    const search =
+        (document.getElementById("txtSearchTransaction")?.value || "")
+            .toLowerCase();
 
     const type =
-        document
-        .getElementById("cmbType")
-        .value;
+        document.getElementById("cmbType")?.value || "";
 
-    const result = transactions.filter(t=>{
+    const result = transactions.filter(t => {
 
-        if(type && t.type!==type)
+        if (type && t.type !== type)
             return false;
 
-        if(text){
+        const text = (
+            (t.account ?? "") +
+            (t.description ?? "") +
+            (t.shamsi_date ?? "")
+        ).toLowerCase();
 
-            const s=(
-
-                t.account+
-
-                t.description+
-
-                t.shamsi_date
-
-            ).toLowerCase();
-
-            if(!s.includes(text))
-                return false;
-
-        }
-
-        return true;
+        return text.includes(search);
 
     });
 
