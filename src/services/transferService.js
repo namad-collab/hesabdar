@@ -7,12 +7,17 @@ export async function transfer(env, workspaceId, data) {
 
     const d = now();
 
+    const transferId = crypto.randomUUID();
+
+    const amount = Number(data.amount);
+
     // ثبت برداشت از حساب مبدا
     await run(
         env,
         `INSERT INTO transactions(
             workspace_id,
             document_no,
+            transfer_group,
             account_id,
             type,
             amount,
@@ -24,13 +29,14 @@ export async function transfer(env, workspaceId, data) {
             gregorian_date,
             created_at
         )
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         [
             workspaceId,
-            crypto.randomUUID(),
+            transferId + "-OUT",
+            transferId,
             data.from_account_id,
             "TRANSFER_OUT",
-            data.amount,
+            amount,
             data.description || "",
             d.shamsi,
             d.sh_year,
@@ -47,6 +53,7 @@ export async function transfer(env, workspaceId, data) {
         `INSERT INTO transactions(
             workspace_id,
             document_no,
+            transfer_group,
             account_id,
             type,
             amount,
@@ -58,13 +65,14 @@ export async function transfer(env, workspaceId, data) {
             gregorian_date,
             created_at
         )
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         [
             workspaceId,
-            crypto.randomUUID(),
+            transferId + "-IN",
+            transferId,
             data.to_account_id,
             "TRANSFER_IN",
-            data.amount,
+            amount,
             data.description || "",
             d.shamsi,
             d.sh_year,
@@ -80,7 +88,7 @@ export async function transfer(env, workspaceId, data) {
         env,
         workspaceId,
         data.from_account_id,
-        data.amount
+        amount
     );
 
     // افزایش موجودی مقصد
@@ -88,7 +96,7 @@ export async function transfer(env, workspaceId, data) {
         env,
         workspaceId,
         data.to_account_id,
-        data.amount
+        amount
     );
 
 }
