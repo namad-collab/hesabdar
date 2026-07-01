@@ -4,6 +4,8 @@ import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
 
 
+
+
 window.onload = async () => {
 
     await loadDashboard();
@@ -44,41 +46,77 @@ window.onload = async () => {
 };
 
 
-document.getElementById("btnIncome").onclick = async ()=>{
+function showIncomeModal(){
 
-    const body = {
+    openModal("ثبت درآمد",`
 
-        account_id:Number(
-            document.getElementById("incomeAccount").value
-        ),
+        <div class="form">
 
-        amount:Number(
-            document.getElementById("incomeAmount").value
-        ),
+            <label>حساب</label>
 
-        description:
-            document.getElementById("incomeDescription").value
+            <select id="incomeAccount"></select>
 
-    };
+            <label>مبلغ</label>
 
-    const r = await fetch("/api/income",{
+            <input
+                id="incomeAmount"
+                type="number">
 
-        method:"POST",
+            <label>شرح</label>
 
-        headers:{
-            "Content-Type":"application/json"
-        },
+            <input
+                id="incomeDescription">
 
-        body:JSON.stringify(body)
+            <br><br>
 
-    });
+            <button id="btnSaveIncome">
+                ذخیره
+            </button>
 
-    const j = await r.json();
+        </div>
 
-    alert(j.data?.message || j.message);
+    `);
 
-    await loadDashboard();
+    fillAccounts("incomeAccount");
 
-    await loadAccounts();
+    document
+    .getElementById("btnSaveIncome")
+    .onclick=saveIncome;
 
-};
+}
+
+async function saveIncome(){
+
+    try{
+
+        await api.post("/api/income",{
+
+            account_id:
+                Number(document.getElementById("incomeAccount").value),
+
+            amount:
+                Number(document.getElementById("incomeAmount").value),
+
+            description:
+                document.getElementById("incomeDescription").value
+
+        });
+
+        closeModal();
+
+        await loadDashboard();
+
+        await loadAccounts();
+
+    }
+    catch(e){
+
+        alert(e.message);
+
+    }
+
+}
+
+document
+.getElementById("btnIncomeModal")
+.onclick=showIncomeModal;
