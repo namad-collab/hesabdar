@@ -144,9 +144,33 @@
 
             <h3>گردش حساب</h3>
 
-            <button id="btnRefreshTransactions">
-                بروزرسانی
-            </button>
+            <div class="toolbar">
+
+                <input
+                    id="txtSearchTransaction"
+                    placeholder="جستجو...">
+
+                <select id="cmbType">
+
+                    <option value="">همه</option>
+
+                    <option value="INCOME">درآمد</option>
+
+                    <option value="EXPENSE">هزینه</option>
+
+                    <option value="TRANSFER_OUT">انتقال خروج</option>
+
+                    <option value="TRANSFER_IN">انتقال ورود</option>
+
+                </select>
+
+                <button id="btnRefreshTransactions">
+
+                    بروزرسانی
+
+                </button>
+
+            </div>
 
         </div>
 
