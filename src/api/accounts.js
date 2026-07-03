@@ -30,23 +30,10 @@ export async function createAccount(request, env) {
 
     const body = await request.json();
 
-    if (!body.name?.trim())
-        return error("نام حساب الزامی است.");
-
-    if (!body.account_type?.trim())
-        return error("نوع حساب الزامی است.");
-
     const balance = Number(body.opening_balance || 0);
 
-    const currency =
-        body.currency || "IRR";
-
-    const project =
-        body.project_name || null;
-
-    const result = await run(
-        env,
-        `INSERT INTO accounts(
+    const result = await run(env, `
+        INSERT INTO accounts(
             workspace_id,
             name,
             account_type,
@@ -56,27 +43,22 @@ export async function createAccount(request, env) {
             current_balance,
             created_at
         )
-        VALUES(?,?,?,?,?,?,?,?)`,
-        [
-            WORKSPACE_ID,
-            body.name.trim(),
-            body.account_type,
-            currency,
-            project,
-            balance,
-            balance,
-            new Date().toISOString()
-        ]
-    );
+        VALUES(?,?,?,?,?,?,?,?)
+    `, [
+        WORKSPACE_ID,
+        body.name,
+        body.account_type,
+        body.currency || "IRR",
+        body.project_name || null,
+        balance,
+        balance,
+        new Date().toISOString()
+    ]);
 
     return ok({
-
-        message: "حساب با موفقیت ایجاد شد.",
-
+        message: "حساب ساخته شد",
         id: result.meta.last_row_id
-
     });
-
 }
 
 export async function deleteAccount(request, env) {

@@ -100,7 +100,19 @@ function showAccountModal() {
         <option value="BANK">بانک</option>
         <option value="CARD">کارت</option>
         <option value="CASH">نقد</option>
+        <option value="BROKER">بروکر</option>
+        <option value="USDT_WALLET">کیف پول تتر</option>
+        <option value="EXCHANGE">صرافی</option>
     </select>
+
+    <label>ارز</label>
+    <select id="accCurrency">
+        <option value="IRR">ریال</option>
+        <option value="USDT">تتر</option>
+    </select>
+
+    <label>پروژه</label>
+    <input id="accProject" placeholder="مثلاً ترید / بروکر / سرمایه گذاری">
 
     <label>موجودی اولیه</label>
     <input id="accBalance" type="number" value="0">
@@ -122,9 +134,15 @@ function showAccountModal() {
 async function saveAccount() {
 
     await api.post("/api/accounts", {
+
         name: document.getElementById("accName").value,
         account_type: document.getElementById("accType").value,
+
+        currency: document.getElementById("accCurrency").value,
+        project_name: document.getElementById("accProject").value,
+
         opening_balance: Number(document.getElementById("accBalance").value)
+
     });
 
     closeModal();

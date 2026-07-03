@@ -6,6 +6,16 @@ export async function loadDashboard() {
 
         const d = await api.get("/api/dashboard");
 
+        const USDT_RATE = 92000;
+        const usdtBalance = d.usdtBalance || 0;
+
+        document.getElementById("lblUsdtBalance").innerText =
+            usdtBalance.toLocaleString("fa-IR");
+
+        document.getElementById("lblUsdtToman").innerText =
+            (usdtBalance * USDT_RATE).toLocaleString("fa-IR");
+
+
         document.getElementById("lblVersion").innerText = d.version;
 
         document.getElementById("lblAccounts").innerText =

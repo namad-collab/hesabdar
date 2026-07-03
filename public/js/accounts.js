@@ -11,29 +11,33 @@ export async function loadAccounts() {
 
         const data = await api.get("/api/accounts");
 
-        const tbody =
-            document.querySelector("#accountsTable tbody");
+        const tbody = document.querySelector("#accountsTable tbody");
 
-        tbody.innerHTML = "";
+        tbody.innerHTML += `
+        <tr>
+            <td>${a.name}</td>
+            <td>${a.account_type}</td>
 
-        data.forEach(a => {
+            <td>${a.currency}</td>
 
-            tbody.innerHTML += `
-                <tr>
-                    <td>${a.name}</td>
-                    <td>${a.account_type}</td>
-                    <td>${a.currency}</td>
-                    <td>${a.project_name ?? "-"}</td>
-                    <td>${Number(a.current_balance).toLocaleString("fa-IR")}</td>
-                    <td>
-                        <button onclick="deleteAccount(${a.id})">
-                            حذف
-                        </button>
-                    </td>
-                </tr>
-            `;
+            <td>${a.project_name || "-"}</td>
 
-        });
+            <td>
+                ${Number(a.current_balance).toLocaleString("fa-IR")}
+                <br>
+
+                <small>
+                    ${a.currency === "USDT"
+                        ? "≈ " + (a.current_balance * 92000).toLocaleString("fa-IR") + " تومان"
+                        : ""}
+                </small>
+            </td>
+
+            <td>
+                <button onclick="deleteAccount(${a.id})">حذف</button>
+            </td>
+        </tr>
+        `;
 
     } catch (e) {
 
