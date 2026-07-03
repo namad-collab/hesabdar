@@ -3,7 +3,7 @@ import { loadDashboard } from "./dashboard.js";
 import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
 import { loadTransactions } from "./reports.js";
-import { loadPage } from "./router.js";
+//import { loadPage } from "./router.js";
 
 /* =========================
    INIT
