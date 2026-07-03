@@ -34,11 +34,27 @@ export async function getDashboard(env) {
         AND shamsi_date = date('now')
     `, [WORKSPACE_ID]);
 
+    const usdt = await first(env, `
+        SELECT IFNULL(SUM(current_balance),0) total
+        FROM accounts
+        WHERE workspace_id=?
+        AND is_active=1
+        AND currency='USDT'
+    `, [WORKSPACE_ID]);
+
     return ok({
+
         version: "0.7.1",
+
         totalBalance: balance.total,
+
         accounts: accounts.total,
+
         incomeToday: incomeToday.total,
-        expenseToday: expenseToday.total
+
+        expenseToday: expenseToday.total,
+
+        usdtBalance: usdt.total
+
     });
 }

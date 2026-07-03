@@ -1,6 +1,27 @@
 import { api } from "./api.js";
 
-export async function loadAccounts() {
+window.onload = async () => {
+
+    loadAccounts();
+
+    document.getElementById("btnNewAccount").onclick = async () => {
+
+        const name = prompt("نام حساب؟");
+        const type = prompt("نوع (BANK/CARD/CASH/USDT_WALLET)?");
+        const currency = prompt("ارز (IRR/USDT)?");
+
+        await api.post("/api/accounts", {
+            name,
+            account_type: type,
+            currency,
+            opening_balance: 0
+        });
+
+        loadAccounts();
+    };
+};
+
+async function loadAccounts() {
 
     const data = await api.get("/api/accounts");
 
@@ -11,46 +32,13 @@ export async function loadAccounts() {
     data.forEach(a => {
 
         tbody.innerHTML += `
-        <tr>
-            <td>${a.name}</td>
-            <td>${a.account_type}</td>
-            <td>${a.currency}</td>
-            <td>${a.project_name || "-"}</td>
-
-            <td>
-                ${Number(a.current_balance).toLocaleString("fa-IR")}
-            </td>
-
-            <td>
-                <button onclick="deleteAccount(${a.id})">حذف</button>
-            </td>
-        </tr>`;
-        });
-}
-
-window.deleteAccount = async function (id) {
-
-    await api.delete("/api/accounts", { id });
-
-    await loadAccounts();
-    await loadDashboard();
-};
-
-export async function fillAccounts(selectId) {
-
-    const res = await fetch("/api/accounts");
-    const json = await res.json();
-
-    const select = document.getElementById(selectId);
-    if (!select) return;
-
-    select.innerHTML = "";
-
-    json.data.forEach(a => {
-
-        select.innerHTML += `
-<option value="${a.id}">
-    ${a.name}
-</option>`;
+<tr>
+    <td>${a.name}</td>
+    <td>${a.account_type}</td>
+    <td>${a.currency}</td>
+    <td>${a.project_name || "-"}</td>
+    <td>${a.current_balance}</td>
+    <td>-</td>
+</tr>`;
     });
 }
