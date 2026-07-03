@@ -2,7 +2,6 @@ import { ok, error } from "../utils.js";
 import { query, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
 
-
 export async function getAccounts(env) {
 
     const result = await query(
@@ -11,6 +10,8 @@ export async function getAccounts(env) {
             id,
             name,
             account_type,
+            currency,
+            project_name,
             opening_balance,
             current_balance,
             is_active
@@ -22,6 +23,7 @@ export async function getAccounts(env) {
     );
 
     return ok(result.results);
+
 }
 
 export async function createAccount(request, env) {
@@ -36,21 +38,31 @@ export async function createAccount(request, env) {
 
     const balance = Number(body.opening_balance || 0);
 
+    const currency =
+        body.currency || "IRR";
+
+    const project =
+        body.project_name || null;
+
     const result = await run(
         env,
         `INSERT INTO accounts(
             workspace_id,
             name,
             account_type,
+            currency,
+            project_name,
             opening_balance,
             current_balance,
             created_at
         )
-        VALUES(?,?,?,?,?,?)`,
+        VALUES(?,?,?,?,?,?,?,?)`,
         [
             WORKSPACE_ID,
             body.name.trim(),
             body.account_type,
+            currency,
+            project,
             balance,
             balance,
             new Date().toISOString()
@@ -58,8 +70,11 @@ export async function createAccount(request, env) {
     );
 
     return ok({
+
         message: "حساب با موفقیت ایجاد شد.",
+
         id: result.meta.last_row_id
+
     });
 
 }
@@ -74,14 +89,16 @@ export async function deleteAccount(request, env) {
         SET is_active=0
         WHERE id=?
         AND workspace_id=?`,
-        [id, WORKSPACE_ID]
+        [
+            id,
+            WORKSPACE_ID
+        ]
     );
 
     return ok({
+
         message: "حساب حذف شد."
+
     });
 
 }
-
-
-

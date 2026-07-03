@@ -1,13 +1,18 @@
 import { api } from "./api.js";
 import { loadDashboard } from "./dashboard.js";
 
+/* =========================
+   LOAD ACCOUNTS
+========================= */
+
 export async function loadAccounts() {
 
     try {
 
         const data = await api.get("/api/accounts");
 
-        const tbody = document.querySelector("#accountsTable tbody");
+        const tbody =
+            document.querySelector("#accountsTable tbody");
 
         tbody.innerHTML = "";
 
@@ -17,6 +22,8 @@ export async function loadAccounts() {
                 <tr>
                     <td>${a.name}</td>
                     <td>${a.account_type}</td>
+                    <td>${a.currency}</td>
+                    <td>${a.project_name ?? "-"}</td>
                     <td>${Number(a.current_balance).toLocaleString("fa-IR")}</td>
                     <td>
                         <button onclick="deleteAccount(${a.id})">
@@ -36,6 +43,10 @@ export async function loadAccounts() {
 
 }
 
+/* =========================
+   DELETE ACCOUNT
+========================= */
+
 window.deleteAccount = async function (id) {
 
     if (!confirm("آیا حساب حذف شود؟"))
@@ -46,7 +57,6 @@ window.deleteAccount = async function (id) {
         await api.delete("/api/accounts", { id });
 
         await loadDashboard();
-
         await loadAccounts();
 
     } catch (e) {
@@ -57,23 +67,37 @@ window.deleteAccount = async function (id) {
 
 }
 
+/* =========================
+   FILL ACCOUNTS (SELECT)
+========================= */
 
-export async function fillAccounts(selectId){
+export async function fillAccounts(selectId) {
 
-    const data = await api.get("/api/accounts");
+    try {
 
-    const select = document.getElementById(selectId);
+        const r = await fetch("/api/accounts");
 
-    select.innerHTML = "";
+        const j = await r.json();
 
-    data.forEach(a=>{
+        const select =
+            document.getElementById(selectId);
 
-        select.innerHTML += `
-            <option value="${a.id}">
-                ${a.name}
-            </option>
-        `;
+        select.innerHTML = "";
 
-    });
+        j.data.forEach(a => {
+
+            select.innerHTML += `
+                <option value="${a.id}">
+                    ${a.name} (${a.currency})
+                </option>
+            `;
+
+        });
+
+    } catch (e) {
+
+        alert(e.message);
+
+    }
 
 }
