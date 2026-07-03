@@ -19,35 +19,7 @@
         <h2>💼 حسابدار</h2>
 
         <ul>
-
-            <li data-page="dashboard" class="menu-item active">
-                🏠 داشبورد
-            </li>
-
-            <li data-page="accounts" class="menu-item">
-                💳 حساب‌ها
-            </li>
-
-            <li data-page="income" class="menu-item">
-                💰 درآمدها
-            </li>
-
-            <li data-page="expense" class="menu-item">
-                💸 هزینه‌ها
-            </li>
-
-            <li data-page="transfer" class="menu-item">
-                🔄 انتقال
-            </li>
-
-            <li data-page="reports" class="menu-item">
-                📊 گزارشات
-            </li>
-
-            <li data-page="settings" class="menu-item">
-                ⚙ تنظیمات
-            </li>
-
+            <li class="active">🏠 داشبورد</li>
         </ul>
 
     </aside>
@@ -56,20 +28,61 @@
     <main class="content">
 
         <header>
-
-            <h2 id="pageTitle">داشبورد</h2>
+            <h2>داشبورد</h2>
 
             <div>
                 نسخه
-                <span id="lblVersion">0.6.5</span>
+                <span id="lblVersion">0.7.1</span>
             </div>
-
         </header>
 
-        <!-- ================= PAGE CONTAINER ================= -->
-        <section id="app">
+        <!-- ================= CARDS ================= -->
+        <section class="cards">
 
-            <!-- اینجا router.js صفحات را رندر می‌کند -->
+            <div class="card">
+                <h3>موجودی کل</h3>
+                <div id="lblBalance">0</div>
+            </div>
+
+            <div class="card">
+                <h3>تعداد حساب‌ها</h3>
+                <div id="lblAccounts">0</div>
+            </div>
+
+            <div class="card">
+                <h3>درآمد امروز</h3>
+                <div id="lblIncomeToday">0</div>
+            </div>
+
+            <div class="card">
+                <h3>هزینه امروز</h3>
+                <div id="lblExpenseToday">0</div>
+            </div>
+
+            <!-- USDT -->
+            <div class="card">
+                <h3>موجودی تتر</h3>
+                <div id="lblUsdtBalance">0</div>
+            </div>
+
+            <div class="card">
+                <h3>ارزش تومانی تتر</h3>
+                <div id="lblUsdtToman">0</div>
+            </div>
+
+        </section>
+
+        <!-- ================= ACTION BUTTONS ================= -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <button id="btnNewAccount">+ حساب جدید</button>
+                <button id="btnIncomeModal">+ درآمد</button>
+                <button id="btnExpenseModal">+ هزینه</button>
+                <button id="btnTransferModal">+ انتقال</button>
+
+            </div>
 
         </section>
 
@@ -98,9 +111,7 @@
 
 <!-- ================= SCRIPTS ================= -->
 <script src="/js/api.js"></script>
-
 <script type="module" src="/js/app.js"></script>
 
 </body>
-
 </html>

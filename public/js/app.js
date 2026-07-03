@@ -1,37 +1,54 @@
 import { loadAccounts, fillAccounts } from "./accounts.js";
 import { loadDashboard } from "./dashboard.js";
-import { api } from "./api.js";
-import { openModal, closeModal } from "./modal.js";
 import { loadTransactions } from "./reports.js";
 
-/* =========================
-   INIT
-========================= */
+import { api } from "./api.js";
+import { openModal, closeModal } from "./modal.js";
 
 window.onload = async () => {
 
-    await loadDashboard();
-    await loadAccounts();
-    await loadTransactions();
-
-    bindButtons();
+    initSafeUI();
 };
 
 /* =========================
-   EVENT BINDINGS
+   SAFE INIT (CRITICAL FIX)
+========================= */
+
+function initSafeUI() {
+
+    // Dashboard
+    if (document.getElementById("lblBalance")) {
+        loadDashboard();
+    }
+
+    // Accounts table
+    if (document.getElementById("accountsTable")) {
+        loadAccounts();
+    }
+
+    // Transactions table
+    if (document.getElementById("transactionsTable")) {
+        loadTransactions();
+    }
+
+    bindButtons();
+}
+
+/* =========================
+   SAFE BUTTON BINDING
 ========================= */
 
 function bindButtons() {
 
-    const btnAccount = document.getElementById("btnNewAccount");
-    const btnIncome = document.getElementById("btnIncomeModal");
-    const btnExpense = document.getElementById("btnExpenseModal");
-    const btnTransfer = document.getElementById("btnTransferModal");
+    const bind = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.onclick = fn;
+    };
 
-    if (btnAccount) btnAccount.onclick = showAccountModal;
-    if (btnIncome) btnIncome.onclick = showIncomeModal;
-    if (btnExpense) btnExpense.onclick = showExpenseModal;
-    if (btnTransfer) btnTransfer.onclick = showTransferModal;
+    bind("btnNewAccount", showAccountModal);
+    bind("btnIncomeModal", showIncomeModal);
+    bind("btnExpenseModal", showExpenseModal);
+    bind("btnTransferModal", showTransferModal);
 }
 
 /* =========================
@@ -53,19 +70,17 @@ function showIncomeModal() {
     <input id="incomeDescription">
 
     <div class="modal-footer">
-        <button onclick="document.getElementById('btnCloseModal').click()">
-            انصراف
-        </button>
-
+        <button onclick="document.getElementById('btnCloseModal').click()">انصراف</button>
         <button id="btnSaveIncome">ذخیره</button>
     </div>
 
 </div>`);
 
-    fillAccounts("incomeAccount");
-
-    document.getElementById("btnSaveIncome")
-        .onclick = saveIncome;
+    setTimeout(() => {
+        fillAccounts("incomeAccount");
+        const btn = document.getElementById("btnSaveIncome");
+        if (btn) btn.onclick = saveIncome;
+    }, 50);
 }
 
 async function saveIncome() {
@@ -77,10 +92,7 @@ async function saveIncome() {
     });
 
     closeModal();
-
-    await loadDashboard();
-    await loadAccounts();
-    await loadTransactions();
+    await initSafeUI();
 }
 
 /* =========================
@@ -100,9 +112,9 @@ function showAccountModal() {
         <option value="BANK">بانک</option>
         <option value="CARD">کارت</option>
         <option value="CASH">نقد</option>
-        <option value="BROKER">بروکر</option>
-        <option value="USDT_WALLET">کیف پول تتر</option>
+        <option value="USDT_WALLET">تتر</option>
         <option value="EXCHANGE">صرافی</option>
+        <option value="BROKER">بروکر</option>
     </select>
 
     <label>ارز</label>
@@ -111,44 +123,33 @@ function showAccountModal() {
         <option value="USDT">تتر</option>
     </select>
 
-    <label>پروژه</label>
-    <input id="accProject" placeholder="مثلاً ترید / بروکر / سرمایه گذاری">
-
-    <label>موجودی اولیه</label>
+    <label>موجودی</label>
     <input id="accBalance" type="number" value="0">
 
     <div class="modal-footer">
-        <button onclick="document.getElementById('btnCloseModal').click()">
-            انصراف
-        </button>
-
+        <button onclick="document.getElementById('btnCloseModal').click()">انصراف</button>
         <button id="btnSaveAccount">ذخیره</button>
     </div>
 
 </div>`);
 
-    document.getElementById("btnSaveAccount")
-        .onclick = saveAccount;
+    setTimeout(() => {
+        const btn = document.getElementById("btnSaveAccount");
+        if (btn) btn.onclick = saveAccount;
+    }, 50);
 }
 
 async function saveAccount() {
 
     await api.post("/api/accounts", {
-
         name: document.getElementById("accName").value,
         account_type: document.getElementById("accType").value,
-
         currency: document.getElementById("accCurrency").value,
-        project_name: document.getElementById("accProject").value,
-
         opening_balance: Number(document.getElementById("accBalance").value)
-
     });
 
     closeModal();
-
-    await loadDashboard();
-    await loadAccounts();
+    await initSafeUI();
 }
 
 /* =========================
@@ -170,19 +171,17 @@ function showExpenseModal() {
     <input id="expenseDescription">
 
     <div class="modal-footer">
-        <button onclick="document.getElementById('btnCloseModal').click()">
-            انصراف
-        </button>
-
+        <button onclick="document.getElementById('btnCloseModal').click()">انصراف</button>
         <button id="btnSaveExpense">ذخیره</button>
     </div>
 
 </div>`);
 
-    fillAccounts("expenseAccount");
-
-    document.getElementById("btnSaveExpense")
-        .onclick = saveExpense;
+    setTimeout(() => {
+        fillAccounts("expenseAccount");
+        const btn = document.getElementById("btnSaveExpense");
+        if (btn) btn.onclick = saveExpense;
+    }, 50);
 }
 
 async function saveExpense() {
@@ -194,10 +193,7 @@ async function saveExpense() {
     });
 
     closeModal();
-
-    await loadDashboard();
-    await loadAccounts();
-    await loadTransactions();
+    await initSafeUI();
 }
 
 /* =========================
@@ -222,20 +218,19 @@ function showTransferModal() {
     <input id="transferDescription">
 
     <div class="modal-footer">
-        <button onclick="document.getElementById('btnCloseModal').click()">
-            انصراف
-        </button>
-
+        <button onclick="document.getElementById('btnCloseModal').click()">انصراف</button>
         <button id="btnSaveTransfer">انتقال</button>
     </div>
 
 </div>`);
 
-    fillAccounts("transferFrom");
-    fillAccounts("transferTo");
+    setTimeout(() => {
+        fillAccounts("transferFrom");
+        fillAccounts("transferTo");
 
-    document.getElementById("btnSaveTransfer")
-        .onclick = saveTransfer;
+        const btn = document.getElementById("btnSaveTransfer");
+        if (btn) btn.onclick = saveTransfer;
+    }, 50);
 }
 
 async function saveTransfer() {
@@ -248,17 +243,5 @@ async function saveTransfer() {
     });
 
     closeModal();
-
-    await loadDashboard();
-    await loadAccounts();
-    await loadTransactions();
+    await initSafeUI();
 }
-
-/* =========================
-   GLOBAL
-========================= */
-
-window.showAccountModal = showAccountModal;
-window.showIncomeModal = showIncomeModal;
-window.showExpenseModal = showExpenseModal;
-window.showTransferModal = showTransferModal;

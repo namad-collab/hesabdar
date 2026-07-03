@@ -1,107 +1,56 @@
 import { api } from "./api.js";
-import { loadDashboard } from "./dashboard.js";
-
-/* =========================
-   LOAD ACCOUNTS
-========================= */
 
 export async function loadAccounts() {
 
-    try {
+    const data = await api.get("/api/accounts");
 
-        const data = await api.get("/api/accounts");
+    const tbody = document.querySelector("#accountsTable tbody");
 
-        const tbody = document.querySelector("#accountsTable tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(a => {
 
         tbody.innerHTML += `
         <tr>
             <td>${a.name}</td>
             <td>${a.account_type}</td>
-
             <td>${a.currency}</td>
-
             <td>${a.project_name || "-"}</td>
 
             <td>
                 ${Number(a.current_balance).toLocaleString("fa-IR")}
-                <br>
-
-                <small>
-                    ${a.currency === "USDT"
-                        ? "≈ " + (a.current_balance * 92000).toLocaleString("fa-IR") + " تومان"
-                        : ""}
-                </small>
             </td>
 
             <td>
                 <button onclick="deleteAccount(${a.id})">حذف</button>
             </td>
-        </tr>
-        `;
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
+        </tr>`;
+        });
 }
-
-/* =========================
-   DELETE ACCOUNT
-========================= */
 
 window.deleteAccount = async function (id) {
 
-    if (!confirm("آیا حساب حذف شود؟"))
-        return;
+    await api.delete("/api/accounts", { id });
 
-    try {
-
-        await api.delete("/api/accounts", { id });
-
-        await loadDashboard();
-        await loadAccounts();
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
-}
-
-/* =========================
-   FILL ACCOUNTS (SELECT)
-========================= */
+    await loadAccounts();
+    await loadDashboard();
+};
 
 export async function fillAccounts(selectId) {
 
-    try {
+    const res = await fetch("/api/accounts");
+    const json = await res.json();
 
-        const r = await fetch("/api/accounts");
+    const select = document.getElementById(selectId);
+    if (!select) return;
 
-        const j = await r.json();
+    select.innerHTML = "";
 
-        const select =
-            document.getElementById(selectId);
+    json.data.forEach(a => {
 
-        select.innerHTML = "";
-
-        j.data.forEach(a => {
-
-            select.innerHTML += `
-                <option value="${a.id}">
-                    ${a.name} (${a.currency})
-                </option>
-            `;
-
-        });
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
+        select.innerHTML += `
+<option value="${a.id}">
+    ${a.name}
+</option>`;
+    });
 }
