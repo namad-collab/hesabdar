@@ -3,14 +3,17 @@ import { loadDashboard } from "./dashboard.js";
 import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
 import { loadTransactions } from "./reports.js";
-//import { loadPage } from "./router.js";
+// import { loadPage } from "./router.js";
 
 /* =========================
    INIT
 ========================= */
 
 window.onload = async () => {
-    await loadPage("dashboard");
+    // await loadPage("dashboard");
+    await loadDashboard();
+    await loadAccounts();
+    await loadTransactions();
 };
 
 /* =========================
