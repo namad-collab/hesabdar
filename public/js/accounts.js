@@ -1,58 +1,193 @@
 import { api } from "./api.js";
+import { openModal, closeModal } from "./modal.js";
 
-export async function loadAccounts() {
+let accounts = [];
+let filteredAccounts = [];
 
-    const data = await api.get("/api/accounts");
+window.onload = async () => {
 
-    const tbody = document.querySelector("#accountsTable tbody");
+    bindEvents();
 
-    if (!tbody) return;
+    await loadAccounts();
 
-    tbody.innerHTML = "";
+};
 
-    data.forEach(a => {
+function bindEvents() {
 
-        tbody.innerHTML += `
-        <tr>
+    document.getElementById("btnNewAccount").onclick = showAccountModal;
 
-            <td>${a.name}</td>
+    document.getElementById("btnRefresh").onclick = loadAccounts;
 
-            <td>${accountTypeTitle(a.account_type)}</td>
+    document.getElementById("btnSearch").onclick = filterAccounts;
 
-            <td>${a.currency}</td>
+    document.getElementById("txtSearch").onkeyup = filterAccounts;
 
-            <td>${a.project_name || "-"}</td>
+    document.getElementById("cmbCurrency").onchange = filterAccounts;
 
-            <td>${Number(a.current_balance).toLocaleString("fa-IR")}</td>
-
-            <td>
-                <button class="btn-danger">
-                    حذف
-                </button>
-            </td>
-
-        </tr>`;
-    });
+    document.getElementById("cmbType").onchange = filterAccounts;
 
 }
 
-export async function fillAccounts(selectId) {
+export async function loadAccounts() {
 
-    const data = await api.get("/api/accounts");
+    try {
 
-    const select = document.getElementById(selectId);
+        accounts = await api.get("/api/accounts");
 
-    if (!select) return;
+        filteredAccounts = [...accounts];
 
-    select.innerHTML = "";
+        renderAccounts();
 
-    data.forEach(a => {
+    }
+    catch (e) {
 
-        select.innerHTML += `
-            <option value="${a.id}">
-                ${a.name}
-            </option>
-        `;
+        alert(e.message);
+
+    }
+
+}
+
+function filterAccounts() {
+
+    const search = document
+        .getElementById("txtSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const currency = document
+        .getElementById("cmbCurrency")
+        .value;
+
+    const type = document
+        .getElementById("cmbType")
+        .value;
+
+    filteredAccounts = accounts.filter(a => {
+
+        if (search !== "") {
+
+            if (!a.name.toLowerCase().includes(search))
+                return false;
+
+        }
+
+        if (currency !== "") {
+
+            if (a.currency !== currency)
+                return false;
+
+        }
+
+        if (type !== "") {
+
+            if (a.account_type !== type)
+                return false;
+
+        }
+
+        return true;
+
+    });
+
+    renderAccounts();
+
+}
+
+function renderAccounts() {
+
+    const tbody = document.querySelector("#accountsTable tbody");
+
+    tbody.innerHTML = "";
+
+    if (filteredAccounts.length === 0) {
+
+        tbody.innerHTML = `
+        <tr>
+
+            <td colspan="8">
+
+                حسابی یافت نشد.
+
+            </td>
+
+        </tr>`;
+
+        return;
+
+    }
+
+    filteredAccounts.forEach((a, index) => {
+
+        tbody.innerHTML += `
+
+<tr>
+
+<td>
+
+${index + 1}
+
+</td>
+
+<td>
+
+${a.name}
+
+</td>
+
+<td>
+
+${accountTypeTitle(a.account_type)}
+
+</td>
+
+<td>
+
+${currencyTitle(a.currency)}
+
+</td>
+
+<td>
+
+${a.project_name || "-"}
+
+</td>
+
+<td>
+
+${Number(a.current_balance).toLocaleString("fa-IR")}
+
+</td>
+
+<td>
+
+${a.is_active ? "فعال" : "غیرفعال"}
+
+</td>
+
+<td>
+
+<button
+class="btn-primary"
+onclick="editAccount(${a.id})">
+
+ویرایش
+
+</button>
+
+<button
+class="btn-danger"
+onclick="deleteAccount(${a.id})">
+
+حذف
+
+</button>
+
+</td>
+
+</tr>
+
+`;
 
     });
 
@@ -60,7 +195,7 @@ export async function fillAccounts(selectId) {
 
 function accountTypeTitle(type) {
 
-    switch(type){
+    switch (type) {
 
         case "BANK":
             return "بانک";
@@ -82,6 +217,259 @@ function accountTypeTitle(type) {
 
         default:
             return type;
+
     }
 
 }
+
+function currencyTitle(currency) {
+
+    switch (currency) {
+
+        case "IRR":
+            return "ریال";
+
+        case "USDT":
+            return "تتر";
+
+        default:
+            return currency;
+
+    }
+
+}
+
+
+function showAccountModal(account = null) {
+
+    openModal(
+
+        account ? "ویرایش حساب" : "حساب جدید",
+
+        `
+
+<div class="form">
+
+<label>نام حساب</label>
+
+<input
+id="accName"
+value="${account?.name || ""}">
+
+<label>نوع حساب</label>
+
+<select id="accType">
+
+<option value="BANK">بانک</option>
+
+<option value="CARD">کارت</option>
+
+<option value="CASH">نقد</option>
+
+<option value="USDT_WALLET">کیف پول تتر</option>
+
+<option value="BROKER">بروکر</option>
+
+<option value="EXCHANGE">صرافی</option>
+
+</select>
+
+<label>ارز</label>
+
+<select id="accCurrency">
+
+<option value="IRR">ریال</option>
+
+<option value="USDT">تتر</option>
+
+</select>
+
+<label>پروژه</label>
+
+<input
+id="accProject"
+value="${account?.project_name || ""}">
+
+<label>موجودی اولیه</label>
+
+<input
+id="accBalance"
+type="number"
+value="${account?.opening_balance || 0}">
+
+<div class="modal-footer">
+
+<button
+class="btn-secondary"
+onclick="document.getElementById('btnCloseModal').click()">
+
+انصراف
+
+</button>
+
+<button
+class="btn-success"
+id="btnSaveAccount">
+
+ذخیره
+
+</button>
+
+</div>
+
+</div>
+
+`
+    );
+
+    document.getElementById("accType").value =
+        account?.account_type || "BANK";
+
+    document.getElementById("accCurrency").value =
+        account?.currency || "IRR";
+
+    document
+        .getElementById("btnSaveAccount")
+        .onclick = () => saveAccount(account?.id);
+
+}
+
+async function saveAccount(id = null) {
+
+    try {
+
+        const body = {
+
+            name:
+                document.getElementById("accName").value.trim(),
+
+            account_type:
+                document.getElementById("accType").value,
+
+            currency:
+                document.getElementById("accCurrency").value,
+
+            project_name:
+                document.getElementById("accProject").value.trim(),
+
+            opening_balance:
+                Number(document.getElementById("accBalance").value)
+
+        };
+
+        if (body.name === "") {
+
+            alert("نام حساب را وارد کنید.");
+
+            return;
+
+        }
+
+        if (id == null) {
+
+            await api.post("/api/accounts", body);
+
+        }
+        else {
+
+            body.id = id;
+
+            await api.post("/api/accounts/update", body);
+
+        }
+
+        closeModal();
+
+        await loadAccounts();
+
+    }
+    catch (e) {
+
+        alert(e.message);
+
+    }
+
+}
+
+async function deleteAccount(id) {
+
+    if (!confirm("حساب حذف شود؟"))
+        return;
+
+    try {
+
+        await api.post("/api/accounts/delete", {
+
+            id
+
+        });
+
+        await loadAccounts();
+
+    }
+    catch (e) {
+
+        alert(e.message);
+
+    }
+
+}
+
+window.editAccount = function (id) {
+
+    const account = accounts.find(x => x.id == id);
+
+    if (!account)
+        return;
+
+    showAccountModal(account);
+
+}
+
+window.deleteAccount = deleteAccount;
+// =========================
+// عملیات کمکی
+// =========================
+
+export function getAccountById(id) {
+
+    return accounts.find(a => a.id == id);
+
+}
+
+export function reloadAccounts() {
+
+    loadAccounts();
+
+}
+
+// =========================
+// اتصال دکمه بستن مودال
+// =========================
+
+const btnClose = document.getElementById("btnCloseModal");
+
+if (btnClose) {
+
+    btnClose.onclick = closeModal;
+
+}
+
+// =========================
+// رفرش خودکار بعد از فوکوس
+// =========================
+
+window.addEventListener("focus", () => {
+
+    loadAccounts();
+
+});
+
+// =========================
+// دسترسی سراسری
+// =========================
+
+window.loadAccounts = loadAccounts;
+window.reloadAccounts = reloadAccounts;
+window.editAccount = window.editAccount;
+window.deleteAccount = deleteAccount;

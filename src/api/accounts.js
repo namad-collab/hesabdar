@@ -63,23 +63,70 @@ export async function createAccount(request, env) {
 
 export async function deleteAccount(request, env) {
 
-    const { id } = await request.json();
+    const body = await request.json();
+
+    await run(
+
+        env,
+
+        `
+        UPDATE accounts
+        SET is_active=0
+        WHERE id=?
+        AND workspace_id=?
+        `,
+
+        [
+
+            body.id,
+            WORKSPACE_ID
+
+        ]
+
+    );
+
+    return ok({
+
+        message:"حساب حذف شد."
+
+    });
+
+}
+
+export async function updateAccount(request, env) {
+
+    const body = await request.json();
 
     await run(
         env,
-        `UPDATE accounts
-        SET is_active=0
+        `
+        UPDATE accounts
+        SET
+
+            name=?,
+            account_type=?,
+            currency=?,
+            project_name=?
+
         WHERE id=?
-        AND workspace_id=?`,
+        AND workspace_id=?
+        `,
         [
-            id,
+
+            body.name,
+            body.account_type,
+            body.currency,
+            body.project_name,
+
+            body.id,
             WORKSPACE_ID
+
         ]
     );
 
     return ok({
 
-        message: "حساب حذف شد."
+        message: "حساب ویرایش شد."
 
     });
 
