@@ -2,12 +2,7 @@ import { ok } from "../utils.js";
 import { query, first, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
 
-import {
-
-    increaseBalance,
-    recalculateBalance
-
-} from "../services/accounts.js";
+import { increaseBalance,recalculateBalance} from "../services/accountService.js";
 
 
 /* ===========================================
