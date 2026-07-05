@@ -2,7 +2,8 @@ import { ok } from "../utils.js";
 import { query, first, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
 
-import { increaseBalance,recalculateBalance} from "../services/accountService.js";
+import { increaseBalance, recalculateBalance } from "../services/accountService.js";
+import { now } from "../services/dateService.js";
 
 
 /* ===========================================
@@ -52,6 +53,8 @@ export async function createIncome(request, env) {
 
     const body = await request.json();
 
+    const d = now();
+
     await run(
         env,
         `
@@ -62,13 +65,18 @@ export async function createIncome(request, env) {
             type,
             amount,
             description,
+
             shamsi_date,
+            sh_year,
+            sh_month,
+            sh_day,
+
             gregorian_date,
             created_at
 
         )
 
-        VALUES(?,?,?,?,?,?,?,?)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?)
         `,
         [
 
@@ -82,11 +90,17 @@ export async function createIncome(request, env) {
 
             body.description || "",
 
-            body.shamsi_date,
+            d.shamsi,
 
-            new Date().toISOString().substring(0,10),
+            d.sh_year,
 
-            new Date().toISOString()
+            d.sh_month,
+
+            d.sh_day,
+
+            d.gregorian,
+
+            d.gregorian
 
         ]
     );
@@ -102,7 +116,7 @@ export async function createIncome(request, env) {
 
     return ok({
 
-        message:"درآمد ثبت شد."
+        message: "درآمد ثبت شد."
 
     });
 
