@@ -2,11 +2,13 @@ import { ok } from "../utils.js";
 import { query, first, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
 
-import { decreaseBalance,recalculateBalance} from "../services/accountService.js";
-
+import {
+    decreaseBalance,
+    recalculateBalance
+} from "../services/accountService.js";
 
 /* ===========================================
-   لیست درآمدها
+   لیست هزینه‌ها
 =========================================== */
 
 export async function getExpense(env) {
@@ -31,9 +33,8 @@ export async function getExpense(env) {
             ON a.id=t.account_id
 
         WHERE
-
             t.workspace_id=?
-            AND t.type='Expense'
+            AND t.type='EXPENSE'
 
         ORDER BY t.id DESC
         `,
@@ -45,7 +46,7 @@ export async function getExpense(env) {
 }
 
 /* ===========================================
-   ثبت درآمد
+   ثبت هزینه
 =========================================== */
 
 export async function createExpense(request, env) {
@@ -76,13 +77,13 @@ export async function createExpense(request, env) {
 
             body.account_id,
 
-            "Expense",
+            "EXPENSE",
 
             Number(body.amount),
 
             body.description || "",
 
-            body.shamsi_date,
+            body.shamsi_date || "",
 
             new Date().toISOString().substring(0,10),
 
@@ -102,21 +103,21 @@ export async function createExpense(request, env) {
 
     return ok({
 
-        message:"درآمد ثبت شد."
+        message:"هزینه ثبت شد."
 
     });
 
 }
 
 /* ===========================================
-   ویرایش درآمد
+   ویرایش هزینه
 =========================================== */
 
 export async function updateExpense(request, env){
 
-    const body=await request.json();
+    const body = await request.json();
 
-    const old=await first(
+    const old = await first(
 
         env,
 
@@ -159,7 +160,7 @@ export async function updateExpense(request, env){
 
             body.account_id,
 
-            body.amount,
+            Number(body.amount),
 
             body.description,
 
@@ -181,21 +182,21 @@ export async function updateExpense(request, env){
 
     return ok({
 
-        message:"ویرایش شد."
+        message:"هزینه ویرایش شد."
 
     });
 
 }
 
 /* ===========================================
-   حذف درآمد
+   حذف هزینه
 =========================================== */
 
 export async function deleteExpense(request,env){
 
-    const body=await request.json();
+    const body = await request.json();
 
-    const Expense=await first(
+    const expense = await first(
 
         env,
 
@@ -215,27 +216,33 @@ export async function deleteExpense(request,env){
 
     );
 
-    if(Expense){
+    if(!expense){
 
-        await run(
+        return ok({
 
-            env,
+            message:"یافت نشد."
 
-            `
-            DELETE FROM transactions
-
-            WHERE id=?
-            `,
-
-            [
-
-                body.id
-
-            ]
-
-        );
+        });
 
     }
+
+    await run(
+
+        env,
+
+        `
+        DELETE FROM transactions
+
+        WHERE id=?
+        `,
+
+        [
+
+            body.id
+
+        ]
+
+    );
 
     await recalculateBalance(
 
@@ -243,13 +250,13 @@ export async function deleteExpense(request,env){
 
         WORKSPACE_ID,
 
-        Expense.account_id
+        expense.account_id
 
     );
 
     return ok({
 
-        message:"حذف شد."
+        message:"هزینه حذف شد."
 
     });
 

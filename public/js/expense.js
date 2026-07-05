@@ -2,7 +2,7 @@ import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
 import { fillAccounts } from "./accounts.js";
 
-let Expenses = [];
+let expenses = [];
 let filtered = [];
 
 window.onload = async () => {
@@ -56,13 +56,15 @@ export async function loadExpense() {
 
     try {
 
-        Expenses = await api.get("/api/Expense");
+        expenses = await api.get("/api/expense");
 
-        filtered = [...Expenses];
+        filtered = [...expenses];
 
         fillFilters();
 
         renderExpense();
+
+        fillAccounts("cmbExpenseAccount");
 
     }
     catch (e) {
@@ -82,18 +84,17 @@ function fillFilters() {
 
     project.innerHTML = `<option value="">همه پروژه‌ها</option>`;
 
-    const list = [...new Set(Expenses.map(x => x.project_name || ""))];
+    const list = [...new Set(expenses.map(x => x.project_name || ""))];
 
     list.forEach(p => {
 
-        if (p === "")
+        if (!p)
             return;
 
         project.innerHTML += `
-            <option value="${p}">
-                ${p}
-            </option>
-        `;
+<option value="${p}">
+${p}
+</option>`;
 
     });
 
@@ -102,57 +103,42 @@ function fillFilters() {
 function filterExpense() {
 
     const search =
-        document.getElementById("txtSearchExpense")
-        .value
-        .trim()
-        .toLowerCase();
+        document.getElementById("txtSearchExpense").value.trim().toLowerCase();
 
     const account =
-        document.getElementById("cmbExpenseAccount")
-        .value;
+        document.getElementById("cmbExpenseAccount").value;
 
     const project =
-        document.getElementById("cmbExpenseProject")
-        .value;
+        document.getElementById("cmbExpenseProject").value;
 
     const from =
-        document.getElementById("fromDate")
-        .value;
+        document.getElementById("fromDate").value;
 
     const to =
-        document.getElementById("toDate")
-        .value;
+        document.getElementById("toDate").value;
 
-    filtered = Expenses.filter(i => {
+    filtered = expenses.filter(e => {
 
-        if (account && String(i.account_id) !== account)
+        if (account && String(e.account_id) !== account)
             return false;
 
-        if (project && (i.project_name || "") !== project)
+        if (project && (e.project_name || "") !== project)
             return false;
 
         const text = (
-            (i.account || "") +
-            (i.description || "") +
-            (i.project_name || "")
+            (e.account || "") +
+            (e.description || "") +
+            (e.project_name || "")
         ).toLowerCase();
 
         if (search && !text.includes(search))
             return false;
 
-        if (from) {
+        if (from && e.gregorian_date.substring(0,10) < from)
+            return false;
 
-            if (i.gregorian_date.substring(0, 10) < from)
-                return false;
-
-        }
-
-        if (to) {
-
-            if (i.gregorian_date.substring(0, 10) > to)
-                return false;
-
-        }
+        if (to && e.gregorian_date.substring(0,10) > to)
+            return false;
 
         return true;
 
@@ -165,7 +151,7 @@ function filterExpense() {
 function renderExpense() {
 
     const tbody =
-        document.querySelector("#ExpenseTable tbody");
+        document.querySelector("#expenseTable tbody");
 
     tbody.innerHTML = "";
 
@@ -174,18 +160,11 @@ function renderExpense() {
     if (filtered.length === 0) {
 
         tbody.innerHTML = `
-
 <tr>
-
 <td colspan="6">
-
-هیچ درآمدی یافت نشد.
-
+هیچ هزینه‌ای یافت نشد.
 </td>
-
-</tr>
-
-`;
+</tr>`;
 
         document.getElementById("lblExpenseSum").innerText = "۰";
 
@@ -193,49 +172,28 @@ function renderExpense() {
 
     }
 
-    filtered.forEach(i => {
+    filtered.forEach(e => {
 
-        total += Number(i.amount);
+        total += Number(e.amount);
 
         tbody.innerHTML += `
-
 <tr>
 
-<td>
+<td>${e.shamsi_date}</td>
 
-${i.shamsi_date}
+<td>${e.account}</td>
 
-</td>
+<td>${e.project_name || "-"}</td>
 
-<td>
+<td>${Number(e.amount).toLocaleString("fa-IR")}</td>
 
-${i.account}
-
-</td>
-
-<td>
-
-${i.project_name || "-"}
-
-</td>
-
-<td>
-
-${Number(i.amount).toLocaleString("fa-IR")}
-
-</td>
-
-<td>
-
-${i.description || ""}
-
-</td>
+<td>${e.description || ""}</td>
 
 <td>
 
 <button
 class="btn-primary"
-onclick="editExpense(${i.id})">
+onclick="editExpense(${e.id})">
 
 ویرایش
 
@@ -243,7 +201,7 @@ onclick="editExpense(${i.id})">
 
 <button
 class="btn-danger"
-onclick="deleteExpense(${i.id})">
+onclick="deleteExpense(${e.id})">
 
 حذف
 
@@ -252,7 +210,6 @@ onclick="deleteExpense(${i.id})">
 </td>
 
 </tr>
-
 `;
 
     });
@@ -262,32 +219,31 @@ onclick="deleteExpense(${i.id})">
 
 }
 
-function showExpenseModal(Expense = null) {
+function showExpenseModal(expense = null) {
 
     openModal(
 
-        Expense ? "ویرایش درآمد" : "ثبت درآمد",
+        expense ? "ویرایش هزینه" : "ثبت هزینه",
 
         `
-
 <div class="form">
 
 <label>حساب</label>
 
-<select id="ExpenseAccount"></select>
+<select id="expenseAccount"></select>
 
 <label>مبلغ</label>
 
 <input
-id="ExpenseAmount"
+id="expenseAmount"
 type="number"
-value="${Expense?.amount || 0}">
+value="${expense?.amount || 0}">
 
 <label>شرح</label>
 
 <input
-id="ExpenseDescription"
-value="${Expense?.description || ""}">
+id="expenseDescription"
+value="${expense?.description || ""}">
 
 <div class="modal-footer">
 
@@ -310,22 +266,16 @@ id="btnSaveExpense">
 </div>
 
 </div>
-
 `
     );
 
-    fillAccounts("ExpenseAccount");
+    fillAccounts("expenseAccount");
 
-    if (Expense) {
+    if (expense)
+        document.getElementById("expenseAccount").value = expense.account_id;
 
-        document.getElementById("ExpenseAccount").value =
-            Expense.account_id;
-
-    }
-
-    document
-        .getElementById("btnSaveExpense")
-        .onclick = () => saveExpense(Expense?.id);
+    document.getElementById("btnSaveExpense").onclick =
+        () => saveExpense(expense?.id);
 
 }
 
@@ -336,13 +286,13 @@ async function saveExpense(id = null) {
         const body = {
 
             account_id:
-                Number(document.getElementById("ExpenseAccount").value),
+                Number(document.getElementById("expenseAccount").value),
 
             amount:
-                Number(document.getElementById("ExpenseAmount").value),
+                Number(document.getElementById("expenseAmount").value),
 
             description:
-                document.getElementById("ExpenseDescription").value.trim()
+                document.getElementById("expenseDescription").value.trim()
 
         };
 
@@ -356,14 +306,14 @@ async function saveExpense(id = null) {
 
         if (id == null) {
 
-            await api.post("/api/Expense", body);
+            await api.post("/api/expense", body);
 
         }
         else {
 
             body.id = id;
 
-            await api.post("/api/Expense/update", body);
+            await api.post("/api/expense/update", body);
 
         }
 
@@ -382,12 +332,12 @@ async function saveExpense(id = null) {
 
 async function deleteExpense(id) {
 
-    if (!confirm("این درآمد حذف شود؟"))
+    if (!confirm("این هزینه حذف شود؟"))
         return;
 
     try {
 
-        await api.post("/api/Expense/delete", {
+        await api.post("/api/expense/delete", {
 
             id
 
@@ -404,17 +354,17 @@ async function deleteExpense(id) {
 
 }
 
-window.editExpense = function (id) {
+window.editExpense = function(id){
 
-    const Expense =
-        Expenses.find(x => x.id == id);
+    const expense =
+        expenses.find(x => x.id == id);
 
-    if (!Expense)
+    if (!expense)
         return;
 
-    showExpenseModal(Expense);
+    showExpenseModal(expense);
 
-}
+};
 
 window.deleteExpense = deleteExpense;
 
