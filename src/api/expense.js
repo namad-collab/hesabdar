@@ -52,6 +52,7 @@ export async function createExpense(request, env) {
     const body = await request.json();
 
     const d = now();
+    const documentNo = crypto.randomUUID();
 
     await run(
         env,
@@ -59,46 +60,50 @@ export async function createExpense(request, env) {
         INSERT INTO transactions(
 
             workspace_id,
+            document_no,
+            transfer_group,
             account_id,
             type,
             amount,
             description,
-
             shamsi_date,
             sh_year,
             sh_month,
             sh_day,
-
             gregorian_date,
             created_at
 
         )
 
-        VALUES(?,?,?,?,?,?,?,?,?,?,?)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
         `,
         [
 
             WORKSPACE_ID,
 
-            body.account_id,
+                documentNo,
 
-            "EXPENSE",
+                null,
 
-            Number(body.amount),
+                body.account_id,
 
-            body.description || "",
+                "EXPENSE",
 
-            d.shamsi,
+                Number(body.amount),
 
-            d.sh_year,
+                body.description || "",
 
-            d.sh_month,
+                d.shamsi,
 
-            d.sh_day,
+                d.sh_year,
 
-            d.gregorian,
+                d.sh_month,
 
-            d.gregorian
+                d.sh_day,
+
+                d.gregorian,
+
+                d.gregorian
 
         ]
     );
