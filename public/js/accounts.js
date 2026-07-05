@@ -4,28 +4,41 @@ import { openModal, closeModal } from "./modal.js";
 let accounts = [];
 let filteredAccounts = [];
 
-window.onload = async () => {
+//***********موقت کامنت شده */
+// window.onload = async () => {
 
-    bindEvents();
+//     bindEvents();
 
-    await loadAccounts();
+//     await loadAccounts();
 
-};
+// };
 
 function bindEvents() {
 
-    document.getElementById("btnNewAccount").onclick = showAccountModal;
+    const bind = (id, fn) => {
 
-    document.getElementById("btnRefresh").onclick = loadAccounts;
+        const el = document.getElementById(id);
 
-    document.getElementById("btnSearch").onclick = filterAccounts;
+        if (el)
+            el.onclick = fn;
 
-    document.getElementById("txtSearch").onkeyup = filterAccounts;
+    };
 
-    document.getElementById("cmbCurrency").onchange = filterAccounts;
+    bind("btnNewAccount", showAccountModal);
+    bind("btnRefresh", loadAccounts);
+    bind("btnSearch", filterAccounts);
 
-    document.getElementById("cmbType").onchange = filterAccounts;
+    const txt = document.getElementById("txtSearch");
+    if (txt)
+        txt.onkeyup = filterAccounts;
 
+    const cur = document.getElementById("cmbCurrency");
+    if (cur)
+        cur.onchange = filterAccounts;
+
+    const type = document.getElementById("cmbType");
+    if (type)
+        type.onchange = filterAccounts;
 }
 
 export async function loadAccounts() {
@@ -483,11 +496,12 @@ if (btnClose) {
 // رفرش خودکار بعد از فوکوس
 // =========================
 
-window.addEventListener("focus", () => {
+//***********موقت کامنت شده */
+// window.addEventListener("focus", () => {
 
-    loadAccounts();
+//     loadAccounts();
 
-});
+// });
 
 // =========================
 // دسترسی سراسری
