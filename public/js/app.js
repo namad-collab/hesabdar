@@ -7,7 +7,7 @@ import { openModal, closeModal } from "./modal.js";
 
 window.onload = async () => {
 
-    initSafeUI();
+    //initSafeUI();
 };
 
 /* =========================
