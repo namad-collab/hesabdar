@@ -17,7 +17,7 @@ import {
     deleteIncome
 } from "./api/income.js";
 
-import { createExpense } from "./api/expense.js";
+// import { createExpense } from "./api/expense.js";
 import { createTransfer } from "./api/transfer.js";
 
 // import { getTransactions } from "./api/reports.js";
