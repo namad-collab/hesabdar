@@ -239,6 +239,30 @@ function currencyTitle(currency) {
 
 }
 
+//*************************موقت
+
+export function fillAccounts(selectId) {
+
+    const select = document.getElementById(selectId);
+
+    if (!select)
+        return;
+
+    select.innerHTML = "";
+
+    accounts.forEach(a => {
+
+        select.innerHTML += `
+            <option value="${a.id}">
+                ${a.name}
+            </option>
+        `;
+
+    });
+
+}
+
+//  */
 
 function showAccountModal(account = null) {
 
