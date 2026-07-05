@@ -5,13 +5,13 @@ let accounts = [];
 let filteredAccounts = [];
 
 //***********موقت کامنت شده */
-// window.onload = async () => {
+window.onload = async () => {
 
-//     bindEvents();
+    //bindEvents();
 
-//     await loadAccounts();
+    await loadAccounts();
 
-// };
+};
 
 function bindEvents() {
 
