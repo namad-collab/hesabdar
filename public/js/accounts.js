@@ -254,7 +254,13 @@ function currencyTitle(currency) {
 
 //*************************موقت
 
-export function fillAccounts(selectId) {
+export async function fillAccounts(selectId) {
+
+    if (accounts.length === 0) {
+
+        accounts = await api.get("/api/accounts");
+
+    }
 
     const select = document.getElementById(selectId);
 

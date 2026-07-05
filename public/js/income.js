@@ -262,7 +262,8 @@ onclick="deleteIncome(${i.id})">
 
 }
 
-function showIncomeModal(income = null) {
+
+async function showIncomeModal(income = null) {
 
     openModal(
 
@@ -270,51 +271,51 @@ function showIncomeModal(income = null) {
 
         `
 
-<div class="form">
+        <div class="form">
 
-<label>حساب</label>
+        <label>حساب</label>
 
-<select id="incomeAccount"></select>
+        <select id="incomeAccount"></select>
 
-<label>مبلغ</label>
+        <label>مبلغ</label>
 
-<input
-id="incomeAmount"
-type="number"
-value="${income?.amount || 0}">
+        <input
+        id="incomeAmount"
+        type="number"
+        value="${income?.amount || 0}">
 
-<label>شرح</label>
+        <label>شرح</label>
 
-<input
-id="incomeDescription"
-value="${income?.description || ""}">
+        <input
+        id="incomeDescription"
+        value="${income?.description || ""}">
 
-<div class="modal-footer">
+        <div class="modal-footer">
 
-<button
-class="btn-secondary"
-onclick="document.getElementById('btnCloseModal').click()">
+        <button
+        class="btn-secondary"
+        onclick="document.getElementById('btnCloseModal').click()">
 
-انصراف
+        انصراف
 
-</button>
+        </button>
 
-<button
-class="btn-success"
-id="btnSaveIncome">
+        <button
+        class="btn-success"
+        id="btnSaveIncome">
 
-ذخیره
+        ذخیره
 
-</button>
+        </button>
 
-</div>
+        </div>
 
-</div>
+        </div>
 
-`
+        `
     );
 
-    fillAccounts("incomeAccount");
+   await fillAccounts("incomeAccount");
 
     if (income) {
 

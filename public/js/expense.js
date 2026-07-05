@@ -219,7 +219,7 @@ onclick="deleteExpense(${e.id})">
 
 }
 
-function showExpenseModal(expense = null) {
+async function showExpenseModal(expense = null) {
 
     openModal(
 
@@ -269,7 +269,7 @@ id="btnSaveExpense">
 `
     );
 
-    fillAccounts("expenseAccount");
+    await fillAccounts("expenseAccount");
 
     if (expense)
         document.getElementById("expenseAccount").value = expense.account_id;
