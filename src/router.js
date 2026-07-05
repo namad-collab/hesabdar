@@ -4,6 +4,13 @@ import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 
 import {
+    getExpense,
+    createExpense,
+    updateExpense,
+    deleteExpense
+} from "./api/expense.js";
+
+import {
     getIncome,
     createIncome,
     updateIncome,
@@ -93,12 +100,11 @@ export async function router(request, env)
         return deleteAccount(request, env);
     }
 
-
-    /* ==========================================
+     /* ==========================================
    Income
 ========================================== */
 
-    if (url.pathname === "/api/income") {
+    if (url.pathname === "/api/Income") {
 
         if (request.method === "GET")
             return getIncome(env);
@@ -123,6 +129,40 @@ export async function router(request, env)
     }
        /* ==========================================
    End Income
+========================================== */
+
+
+
+
+    /* ==========================================
+   expense
+========================================== */
+
+    if (url.pathname === "/api/expense") {
+
+        if (request.method === "GET")
+            return getExpense(env);
+
+        if (request.method === "POST")
+            return createExpense(request, env);
+
+    }
+
+    if (url.pathname === "/api/expense/update") {
+
+        if (request.method === "POST")
+            return updateExpense(request, env);
+
+    }
+
+    if (url.pathname === "/api/expense/delete") {
+
+        if (request.method === "POST")
+            return deleteExpense(request, env);
+
+    }
+       /* ==========================================
+   End expense
 ========================================== */
             
 

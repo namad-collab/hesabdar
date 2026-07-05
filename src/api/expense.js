@@ -1,40 +1,256 @@
-import { ok, error } from "../utils.js";
+import { ok } from "../utils.js";
+import { query, first, run } from "../db.js";
 import { WORKSPACE_ID } from "../config.js";
-import { addExpense } from "../services/transactionService.js";
+
+import { decreaseBalance,recalculateBalance} from "../services/accountService.js";
+
+
+/* ===========================================
+   لیست درآمدها
+=========================================== */
+
+export async function getExpense(env) {
+
+    const result = await query(
+        env,
+        `
+        SELECT
+
+            t.id,
+            t.account_id,
+            a.name account,
+            a.project_name,
+            t.amount,
+            t.description,
+            t.shamsi_date,
+            t.gregorian_date
+
+        FROM transactions t
+
+        INNER JOIN accounts a
+            ON a.id=t.account_id
+
+        WHERE
+
+            t.workspace_id=?
+            AND t.type='Expense'
+
+        ORDER BY t.id DESC
+        `,
+        [WORKSPACE_ID]
+    );
+
+    return ok(result.results);
+
+}
+
+/* ===========================================
+   ثبت درآمد
+=========================================== */
 
 export async function createExpense(request, env) {
 
-    try {
+    const body = await request.json();
 
-        const body = await request.json();
+    await run(
+        env,
+        `
+        INSERT INTO transactions(
 
-        if (!body.account_id)
-            return error("حساب انتخاب نشده است.");
+            workspace_id,
+            account_id,
+            type,
+            amount,
+            description,
+            shamsi_date,
+            gregorian_date,
+            created_at
 
-        const amount = Number(body.amount);
+        )
 
-        if (amount <= 0)
-            return error("مبلغ نامعتبر است.");
+        VALUES(?,?,?,?,?,?,?,?)
+        `,
+        [
 
-        await addExpense(
-            env,
             WORKSPACE_ID,
-            {
-                account_id: body.account_id,
-                expense_category_id: body.expense_category_id,
-                amount,
-                description: body.description
-            }
+
+            body.account_id,
+
+            "Expense",
+
+            Number(body.amount),
+
+            body.description || "",
+
+            body.shamsi_date,
+
+            new Date().toISOString().substring(0,10),
+
+            new Date().toISOString()
+
+        ]
+    );
+
+    await decreaseBalance(
+
+        env,
+        WORKSPACE_ID,
+        body.account_id,
+        Number(body.amount)
+
+    );
+
+    return ok({
+
+        message:"درآمد ثبت شد."
+
+    });
+
+}
+
+/* ===========================================
+   ویرایش درآمد
+=========================================== */
+
+export async function updateExpense(request, env){
+
+    const body=await request.json();
+
+    const old=await first(
+
+        env,
+
+        `
+        SELECT *
+
+        FROM transactions
+
+        WHERE id=?
+        `,
+
+        [
+
+            body.id
+
+        ]
+
+    );
+
+    if(!old)
+        return ok({message:"یافت نشد."});
+
+    await run(
+
+        env,
+
+        `
+        UPDATE transactions
+
+        SET
+
+            account_id=?,
+            amount=?,
+            description=?
+
+        WHERE id=?
+        `,
+
+        [
+
+            body.account_id,
+
+            body.amount,
+
+            body.description,
+
+            body.id
+
+        ]
+
+    );
+
+    await recalculateBalance(
+
+        env,
+
+        WORKSPACE_ID,
+
+        body.account_id
+
+    );
+
+    return ok({
+
+        message:"ویرایش شد."
+
+    });
+
+}
+
+/* ===========================================
+   حذف درآمد
+=========================================== */
+
+export async function deleteExpense(request,env){
+
+    const body=await request.json();
+
+    const Expense=await first(
+
+        env,
+
+        `
+        SELECT *
+
+        FROM transactions
+
+        WHERE id=?
+        `,
+
+        [
+
+            body.id
+
+        ]
+
+    );
+
+    if(Expense){
+
+        await run(
+
+            env,
+
+            `
+            DELETE FROM transactions
+
+            WHERE id=?
+            `,
+
+            [
+
+                body.id
+
+            ]
+
         );
 
-        return ok({
-            message: "هزینه ثبت شد."
-        });
-
-    } catch (e) {
-
-        return error(e.message,500);
-
     }
+
+    await recalculateBalance(
+
+        env,
+
+        WORKSPACE_ID,
+
+        Expense.account_id
+
+    );
+
+    return ok({
+
+        message:"حذف شد."
+
+    });
 
 }
