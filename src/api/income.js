@@ -55,61 +55,58 @@ export async function createIncome(request, env) {
 
     const d = now();
     const documentNo = crypto.randomUUID();
-    await run(
-        env,
-        `
-        INSERT INTO transactions(
+   await run(
+    env,
+    `
+    INSERT INTO transactions(
 
-            workspace_id,
-            document_no,
-            transfer_group,
-            account_id,
-            type,
-            amount,
-            description,
-            shamsi_date,
-            sh_year,
-            sh_month,
-            sh_day,
-            gregorian_date,
-            created_at
+        workspace_id,
+        document_no,
+        transfer_group,
+        account_id,
+        type,
+        amount,
+        description,
+        shamsi_date,
+        sh_year,
+        sh_month,
+        sh_day,
+        gregorian_date,
+        created_at
 
-        )
+    )
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `,
+    [
 
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
-        `,
-        [
+        WORKSPACE_ID,
 
-            [
-                WORKSPACE_ID,
+        documentNo,
 
-                documentNo,
+        null,
 
-                null,
+        body.account_id,
 
-                body.account_id,
+        "INCOME",
 
-                "INCOME",
+        Number(body.amount),
 
-                Number(body.amount),
+        body.description || "",
 
-                body.description || "",
+        d.shamsi,
 
-                d.shamsi,
+        d.sh_year,
 
-                d.sh_year,
+        d.sh_month,
 
-                d.sh_month,
+        d.sh_day,
 
-                d.sh_day,
+        d.gregorian,
 
-                d.gregorian,
+        d.gregorian
 
-                d.gregorian
-            ]
-
-        ]
-    );
+    ]
+);
 
     await increaseBalance(
 
