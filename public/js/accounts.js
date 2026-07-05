@@ -497,11 +497,11 @@ if (btnClose) {
 // =========================
 
 //***********موقت کامنت شده */
-window.addEventListener("focus", () => {
+// window.addEventListener("focus", () => {
 
-    loadAccounts();
+//     loadAccounts();
 
-});
+// });
 
 // =========================
 // دسترسی سراسری
