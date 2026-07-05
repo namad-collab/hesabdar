@@ -245,3 +245,20 @@ async function saveTransfer() {
     closeModal();
     await initSafeUI();
 }
+
+// ***************Log Error******************
+window.onerror = function (msg, url, line, col, error) {
+    alert(
+        "ERROR:\n\n" +
+        msg +
+        "\n\nFILE:\n" +
+        url +
+        "\n\nLINE: " +
+        line +
+        "\nCOLUMN: " +
+        col
+    );
+
+    return false;
+};
+//************ ****************************/
