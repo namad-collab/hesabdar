@@ -10,7 +10,7 @@ import { createTransfer } from "./api/transfer.js";
 import { getReports } from "./api/reports.js";
 
 
-import {getAccounts,createAccount,deleteAccount} from "./api/accounts.js";
+import {getAccounts,createAccount,deleteAccount,updateAccount} from "./api/accounts.js";
 
 export async function router(request, env) 
 {
@@ -31,8 +31,8 @@ export async function router(request, env)
             if (request.method === "POST")
                 return createAccount(request, env);
 
-            if (request.method === "DELETE")
-                return deleteAccount(request, env);
+            // if (request.method === "DELETE")
+            //     return deleteAccount(request, env);
         }
 
 
@@ -76,6 +76,14 @@ export async function router(request, env)
         if(request.method==="GET")
             return getReports(request,env);
 
+    }
+
+    if (url.pathname === "/api/accounts/update" && request.method === "POST") {
+        return updateAccount(request, env);
+    }
+
+    if (url.pathname === "/api/accounts/delete" && request.method === "POST") {
+        return deleteAccount(request, env);
     }
             
 
