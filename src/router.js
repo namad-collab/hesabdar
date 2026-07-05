@@ -2,7 +2,14 @@ import { error } from "./utils.js";
 import { ping } from "./api/ping.js";
 import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
-import { createIncome } from "./api/income.js";
+
+import {
+    getIncome,
+    createIncome,
+    updateIncome,
+    deleteIncome
+} from "./api/income.js";
+
 import { createExpense } from "./api/expense.js";
 import { createTransfer } from "./api/transfer.js";
 
@@ -85,6 +92,38 @@ export async function router(request, env)
     if (url.pathname === "/api/accounts/delete" && request.method === "POST") {
         return deleteAccount(request, env);
     }
+
+
+    /* ==========================================
+   Income
+========================================== */
+
+    if (url.pathname === "/api/income") {
+
+        if (request.method === "GET")
+            return getIncome(env);
+
+        if (request.method === "POST")
+            return createIncome(request, env);
+
+    }
+
+    if (url.pathname === "/api/income/update") {
+
+        if (request.method === "POST")
+            return updateIncome(request, env);
+
+    }
+
+    if (url.pathname === "/api/income/delete") {
+
+        if (request.method === "POST")
+            return deleteIncome(request, env);
+
+    }
+       /* ==========================================
+   End Income
+========================================== */
             
 
     return error("API Not Found",404);

@@ -61,3 +61,105 @@ export async function decreaseBalance(env, workspaceId, accountId, amount) {
     );
 
 }
+
+
+
+export async function setBalance(
+    env,
+    workspaceId,
+    accountId,
+    balance
+) {
+
+    await run(
+        env,
+        `
+        UPDATE accounts
+        SET current_balance=?
+        WHERE id=?
+        AND workspace_id=?
+        `,
+        [
+            balance,
+            accountId,
+            workspaceId
+        ]
+    );
+
+}
+
+export async function recalculateBalance(
+    env,
+    workspaceId,
+    accountId
+) {
+
+    const result = await first(
+        env,
+        `
+        SELECT
+            IFNULL(
+
+                SUM(
+
+                    CASE
+
+                        WHEN type='INCOME'
+                            THEN amount
+
+                        WHEN type='EXPENSE'
+                            THEN -amount
+
+                        WHEN type='TRANSFER_IN'
+                            THEN amount
+
+                        WHEN type='TRANSFER_OUT'
+                            THEN -amount
+
+                        ELSE 0
+
+                    END
+
+                )
+
+            ,0) balance
+
+        FROM transactions
+
+        WHERE workspace_id=?
+        AND account_id=?
+        `,
+        [
+            workspaceId,
+            accountId
+        ]
+    );
+
+    const account = await first(
+        env,
+        `
+        SELECT opening_balance
+
+        FROM accounts
+
+        WHERE id=?
+        AND workspace_id=?
+        `,
+        [
+            accountId,
+            workspaceId
+        ]
+    );
+
+    const balance =
+        Number(account.opening_balance) +
+        Number(result.balance);
+
+    await setBalance(
+        env,
+        workspaceId,
+        accountId,
+        balance
+    );
+
+}
