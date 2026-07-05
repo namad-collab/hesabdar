@@ -7,7 +7,7 @@ let filteredAccounts = [];
 //***********موقت کامنت شده */
 window.onload = async () => {
 
-    //bindEvents();
+    bindEvents();
 
     await loadAccounts();
 
