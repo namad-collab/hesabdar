@@ -3,6 +3,7 @@ import { openModal, closeModal } from "./modal.js";
 import { fillAccounts } from "./accounts.js";
 
 let transfers = [];
+let filtered = [];
 
 window.onload = async () => {
 
@@ -11,23 +12,44 @@ window.onload = async () => {
 
 };
 
+/* =========================
+   Event Binding
+========================= */
+
 function bindEvents() {
 
-    const btn = document.getElementById("btnTransferModal");
-    if (btn)
-        btn.onclick = showTransferModal;
+    const btnRefresh = document.getElementById("btnRefreshTransfer");
+    if (btnRefresh)
+        btnRefresh.onclick = loadTransfers;
+
+    const txt = document.getElementById("txtSearchTransfer");
+    if (txt)
+        txt.onkeyup = filterTransfers;
+
+    const from = document.getElementById("fromDate");
+    if (from)
+        from.onchange = filterTransfers;
+
+    const to = document.getElementById("toDate");
+    if (to)
+        to.onchange = filterTransfers;
+
+    const btnNew = document.getElementById("btnTransferModal");
+    if (btnNew)
+        btnNew.onclick = showTransferModal;
 
 }
 
 /* =========================
-   LOAD
+   Load Transfers
 ========================= */
 
-async function loadTransfers() {
+export async function loadTransfers() {
 
     try {
 
-        transfers = await api.get("/api/reports?type=transactions");
+        transfers = await api.get("/api/reports?type=transfers");
+        filtered = [...transfers];
 
         renderTransfers();
 
@@ -38,44 +60,81 @@ async function loadTransfers() {
 }
 
 /* =========================
-   RENDER
+   Filter
+========================= */
+
+function filterTransfers() {
+
+    const search = document
+        .getElementById("txtSearchTransfer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const from = document.getElementById("fromDate").value;
+    const to = document.getElementById("toDate").value;
+
+    filtered = transfers.filter(t => {
+
+        const text = (
+            (t.from_account || "") +
+            (t.to_account || "") +
+            (t.description || "")
+        ).toLowerCase();
+
+        if (search && !text.includes(search))
+            return false;
+
+        if (from && t.gregorian_date < from)
+            return false;
+
+        if (to && t.gregorian_date > to)
+            return false;
+
+        return true;
+
+    });
+
+    renderTransfers();
+
+}
+
+/* =========================
+   Render Table
 ========================= */
 
 function renderTransfers() {
 
     const tbody = document.querySelector("#transferTable tbody");
-
     tbody.innerHTML = "";
 
     let total = 0;
 
-    const list = transfers.filter(t =>
-        t.type === "TRANSFER_IN" || t.type === "TRANSFER_OUT"
-    );
-
-    if (list.length === 0) {
+    if (filtered.length === 0) {
 
         tbody.innerHTML = `
-        <tr>
-            <td colspan="5">هیچ انتقالی ثبت نشده است.</td>
-        </tr>`;
+            <tr>
+                <td colspan="5">هیچ انتقالی یافت نشد.</td>
+            </tr>
+        `;
 
         return;
     }
 
-    list.forEach(t => {
+    filtered.forEach(t => {
 
-        if (t.type === "TRANSFER_IN")
-            total += Number(t.amount);
+        total += Number(t.amount);
 
         tbody.innerHTML += `
         <tr>
             <td>${t.shamsi_date}</td>
-            <td>${t.type === "TRANSFER_OUT" ? t.account : "-"}</td>
-            <td>${t.type === "TRANSFER_IN" ? t.account : "-"}</td>
+            <td>${t.from_account}</td>
+            <td>${t.to_account}</td>
             <td>${Number(t.amount).toLocaleString("fa-IR")}</td>
             <td>${t.description || ""}</td>
-        </tr>`;
+        </tr>
+        `;
+
     });
 
     document.getElementById("lblTransferSum").innerText =
@@ -84,52 +143,56 @@ function renderTransfers() {
 }
 
 /* =========================
-   MODAL
+   Modal
 ========================= */
 
 function showTransferModal() {
 
-    openModal("انتقال وجه", `
+    openModal(
+        "ثبت انتقال",
+        `
+        <div class="form">
 
-<div class="form">
+            <label>از حساب</label>
+            <select id="fromAccount"></select>
 
-<label>از حساب</label>
-<select id="fromAccount"></select>
+            <label>به حساب</label>
+            <select id="toAccount"></select>
 
-<label>به حساب</label>
-<select id="toAccount"></select>
+            <label>مبلغ</label>
+            <input id="transferAmount" type="number">
 
-<label>مبلغ</label>
-<input id="transferAmount" type="number">
+            <label>شرح</label>
+            <input id="transferDescription">
 
-<label>شرح</label>
-<input id="transferDesc">
+            <div class="modal-footer">
 
-<div class="modal-footer">
+                <button class="btn-secondary"
+                    onclick="document.getElementById('btnCloseModal').click()">
+                    انصراف
+                </button>
 
-<button class="btn-secondary" onclick="document.getElementById('btnCloseModal').click()">
-انصراف
-</button>
+                <button class="btn-success" id="btnSaveTransfer">
+                    ذخیره
+                </button>
 
-<button class="btn-success" id="btnSaveTransfer">
-ثبت
-</button>
+            </div>
 
-</div>
+        </div>
+        `
+    );
 
-</div>
-
-`);
-
+    // پر کردن حساب‌ها
     fillAccounts("fromAccount");
     fillAccounts("toAccount");
 
-    document.getElementById("btnSaveTransfer").onclick = saveTransfer;
+    document.getElementById("btnSaveTransfer")
+        .onclick = saveTransfer;
 
 }
 
 /* =========================
-   SAVE
+   Save Transfer
 ========================= */
 
 async function saveTransfer() {
@@ -141,17 +204,21 @@ async function saveTransfer() {
             from_account_id: Number(document.getElementById("fromAccount").value),
             to_account_id: Number(document.getElementById("toAccount").value),
             amount: Number(document.getElementById("transferAmount").value),
-            description: document.getElementById("transferDesc").value
+            description: document.getElementById("transferDescription").value.trim()
 
         };
 
-        if (!body.from_account_id || !body.to_account_id)
-            return alert("حساب‌ها انتخاب نشده‌اند");
+        if (!body.from_account_id || !body.to_account_id) {
+            alert("حساب‌ها انتخاب نشده‌اند");
+            return;
+        }
 
-        if (body.amount <= 0)
-            return alert("مبلغ نامعتبر است");
+        if (body.amount <= 0) {
+            alert("مبلغ معتبر نیست");
+            return;
+        }
 
-        await api.post("/api/transfer", body);
+        await api.post("/api/transfers", body);
 
         closeModal();
         await loadTransfers();
@@ -161,3 +228,9 @@ async function saveTransfer() {
     }
 
 }
+
+/* =========================
+   Global
+========================= */
+
+window.loadTransfers = loadTransfers;

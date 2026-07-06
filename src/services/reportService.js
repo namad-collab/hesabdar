@@ -106,3 +106,44 @@ export async function transactions(
     return result.results;
 
 }
+
+
+export async function transfers(env, workspaceId) {
+
+    const result = await query(
+        env,
+        `
+        SELECT
+
+            t.transfer_group,
+            t.shamsi_date,
+            t.gregorian_date,
+            t.amount,
+            t.description,
+
+            a1.name AS from_account,
+            a2.name AS to_account
+
+        FROM transactions t
+
+        LEFT JOIN accounts a1
+            ON a1.id = t.account_id
+
+        LEFT JOIN transactions t2
+            ON t2.transfer_group = t.transfer_group
+            AND t2.type = 'TRANSFER_IN'
+
+        LEFT JOIN accounts a2
+            ON a2.id = t2.account_id
+
+        WHERE
+            t.workspace_id = ?
+            AND t.type = 'TRANSFER_OUT'
+
+        ORDER BY t.id DESC
+        `,
+        [workspaceId]
+    );
+
+    return result.results;
+}

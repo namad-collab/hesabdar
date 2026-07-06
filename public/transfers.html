@@ -32,14 +32,27 @@
     <main class="content">
 
         <header>
+
             <h2>انتقالات</h2>
 
             <button id="btnTransferModal" class="btn-success">
-                انتقال جدید
+                ثبت انتقال
             </button>
+
         </header>
 
         <section class="panel">
+
+            <div class="toolbar">
+
+                <input id="txtSearchTransfer" placeholder="جستجو">
+
+                <input id="fromDate" type="date">
+                <input id="toDate" type="date">
+
+                <button id="btnRefreshTransfer">بروزرسانی</button>
+
+            </div>
 
             <table id="transferTable">
 
@@ -58,7 +71,7 @@
                 <tfoot>
                     <tr>
                         <th colspan="3">جمع</th>
-                        <th id="lblTransferSum">0</th>
+                        <th id="lblTransferSum">۰</th>
                         <th></th>
                     </tr>
                 </tfoot>
@@ -71,23 +84,17 @@
 
 </div>
 
-<!-- MODAL -->
 <div id="modal" class="modal hidden">
-
     <div class="modal-box">
 
         <div class="modal-header">
-
             <span id="modalTitle"></span>
-
             <button id="btnCloseModal">✕</button>
-
         </div>
 
-        <div id="modalBody" class="modal-body"></div>
+        <div id="modalBody"></div>
 
     </div>
-
 </div>
 
 <script type="module" src="/js/transfer.js"></script>

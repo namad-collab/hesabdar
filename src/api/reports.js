@@ -38,6 +38,15 @@ export async function getReports(request, env) {
                 )
             );
 
+        case "transfers":
+
+                return ok(
+                    await reports.transfers(
+                        env,
+                        WORKSPACE_ID
+                    )
+                );
+
         default:
 
             return error("گزارش نامعتبر است.");
