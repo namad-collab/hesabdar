@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>انتقالات</title>
-
 <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -13,88 +12,67 @@
 
 <div class="layout">
 
-    <aside class="sidebar">
+<aside class="sidebar">
+<h2>💼 حسابدار</h2>
+<ul>
+<li onclick="location.href='/'">🏠 داشبورد</li>
+<li onclick="location.href='/accounts.html'">💳 حساب‌ها</li>
+<li onclick="location.href='/income.html'">💰 درآمدها</li>
+<li onclick="location.href='/expense.html'">💸 هزینه‌ها</li>
+<li class="active">🔄 انتقالات</li>
+<li onclick="location.href='/reports.html'">📊 گزارشات</li>
+</ul>
+</aside>
 
-        <h2>💼 حسابدار</h2>
+<main class="content">
 
-        <ul>
-            <li onclick="location.href='/'">🏠 داشبورد</li>
-            <li onclick="location.href='/accounts.html'">💳 حساب‌ها</li>
-            <li onclick="location.href='/income.html'">💰 درآمدها</li>
-            <li onclick="location.href='/expense.html'">💸 هزینه‌ها</li>
-            <li class="active">🔄 انتقالات</li>
-            <li onclick="location.href='/reports.html'">📊 گزارشات</li>
-            <li onclick="location.href='/settings.html'">⚙ تنظیمات</li>
-        </ul>
+<header>
+<h2>انتقالات</h2>
 
-    </aside>
+<button id="btnNewTransfer" class="btn-success">
+انتقال جدید
+</button>
+</header>
 
-    <main class="content">
+<section class="panel">
 
-        <header>
+<div class="toolbar">
 
-            <h2>انتقالات</h2>
-
-            <button id="btnTransferModal" class="btn-success">
-                ثبت انتقال
-            </button>
-
-        </header>
-
-        <section class="panel">
-
-            <div class="toolbar">
-
-                <input id="txtSearchTransfer" placeholder="جستجو">
-
-                <input id="fromDate" type="date">
-                <input id="toDate" type="date">
-
-                <button id="btnRefreshTransfer">بروزرسانی</button>
-
-            </div>
-
-            <table id="transferTable">
-
-                <thead>
-                    <tr>
-                        <th>تاریخ</th>
-                        <th>از حساب</th>
-                        <th>به حساب</th>
-                        <th>مبلغ</th>
-                        <th>شرح</th>
-                    </tr>
-                </thead>
-
-                <tbody></tbody>
-
-                <tfoot>
-                    <tr>
-                        <th colspan="3">جمع</th>
-                        <th id="lblTransferSum">۰</th>
-                        <th></th>
-                    </tr>
-                </tfoot>
-
-            </table>
-
-        </section>
-
-    </main>
+<button id="btnRefreshTransfer">
+بروزرسانی
+</button>
 
 </div>
 
+<table id="transferTable">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>از حساب</th>
+<th>به حساب</th>
+<th>مبلغ</th>
+<th>شرح</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+</table>
+
+</section>
+
+</main>
+</div>
+
 <div id="modal" class="modal hidden">
-    <div class="modal-box">
+<div class="modal-box">
+<div class="modal-header">
+<span id="modalTitle"></span>
+<button id="btnCloseModal">✕</button>
+</div>
 
-        <div class="modal-header">
-            <span id="modalTitle"></span>
-            <button id="btnCloseModal">✕</button>
-        </div>
+<div id="modalBody" class="modal-body"></div>
 
-        <div id="modalBody"></div>
-
-    </div>
+</div>
 </div>
 
 <script type="module" src="/js/transfer.js"></script>

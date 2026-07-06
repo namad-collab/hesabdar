@@ -1,19 +1,18 @@
 import { run } from "../db.js";
 import { now } from "./dateService.js";
-import { increaseBalance } from "./accountService.js";
-import { decreaseBalance } from "./accountService.js";
 
 export async function transfer(env, workspaceId, data) {
 
     const d = now();
-
     const transferId = crypto.randomUUID();
-
     const amount = Number(data.amount);
 
-    // ثبت برداشت از حساب مبدا
-    await run(
-        env,
+    if (!amount || amount <= 0) {
+        throw new Error("مبلغ نامعتبر است");
+    }
+
+    // OUT
+    await run(env,
         `INSERT INTO transactions(
             workspace_id,
             document_no,
@@ -47,9 +46,8 @@ export async function transfer(env, workspaceId, data) {
         ]
     );
 
-    // ثبت واریز به حساب مقصد
-    await run(
-        env,
+    // IN
+    await run(env,
         `INSERT INTO transactions(
             workspace_id,
             document_no,
@@ -82,21 +80,4 @@ export async function transfer(env, workspaceId, data) {
             d.gregorian
         ]
     );
-
-    // کاهش موجودی مبدا
-    await decreaseBalance(
-        env,
-        workspaceId,
-        data.from_account_id,
-        amount
-    );
-
-    // افزایش موجودی مقصد
-    await increaseBalance(
-        env,
-        workspaceId,
-        data.to_account_id,
-        amount
-    );
-
 }
