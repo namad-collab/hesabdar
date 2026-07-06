@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>حساب‌ها - حسابدار</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <h2>💼 حسابدار</h2>
+
+        <ul>
+
+            <li onclick="location.href='/'">
+                🏠 داشبورد
+            </li>
+
+            <li class="active">
+                💳 حساب‌ها
+            </li>
+
+            <li onclick="location.href='/income.html'">
+                💰 درآمدها
+            </li>
+
+            <li onclick="location.href='/expense.html'">
+                💸 هزینه‌ها
+            </li>
+
+            <li onclick="location.href='/transfers.html'">
+                🔄 انتقالات
+            </li>
+
+            <li onclick="location.href='/reports.html'">
+                📊 گزارشات
+            </li>
+
+            <li onclick="location.href='/settings.html'">
+                ⚙ تنظیمات
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= CONTENT ================= -->
+
+    <main class="content">
+
+        <header>
+
+            <h2>حساب‌ها</h2>
+
+            <div>
+
+                نسخه
+
+                <span id="lblVersion">0.8.0</span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= FILTER ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h3>جستجو و فیلتر</h3>
+
+            </div>
+
+            <div class="toolbar">
+
+                <input
+                    id="txtSearch"
+                    type="text"
+                    placeholder="نام حساب ...">
+
+                <select id="cmbCurrency">
+
+                    <option value="">همه ارزها</option>
+
+                    <option value="IRR">
+                        ریال
+                    </option>
+
+                    <option value="USDT">
+                        تتر
+                    </option>
+
+                </select>
+
+                <select id="cmbType">
+
+                    <option value="">
+                        همه نوع حساب
+                    </option>
+
+                    <option value="BANK">
+                        بانک
+                    </option>
+
+                    <option value="CARD">
+                        کارت
+                    </option>
+
+                    <option value="CASH">
+                        صندوق نقدی
+                    </option>
+
+                    <option value="USDT_WALLET">
+                        کیف پول تتر
+                    </option>
+
+                    <option value="BROKER">
+                        بروکر
+                    </option>
+
+                    <option value="EXCHANGE">
+                        صرافی
+                    </option>
+
+                </select>
+
+                <button id="btnSearch">
+
+                    جستجو
+
+                </button>
+
+                <button id="btnRefresh">
+
+                    بروزرسانی
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= TABLE ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h3>
+
+                    لیست حساب‌ها
+
+                </h3>
+
+                <button
+                    class="btn-success"
+                    id="btnNewAccount">
+
+                    + حساب جدید
+
+                </button>
+
+            </div>
+
+            <table id="accountsTable">
+
+                <thead>
+
+                <tr>
+
+                    <th width="60">
+                        #
+                    </th>
+
+                    <th>
+                        نام حساب
+                    </th>
+
+                    <th>
+                        نوع
+                    </th>
+
+                    <th>
+                        ارز
+                    </th>
+
+                    <th>
+                        پروژه
+                    </th>
+
+                    <th>
+                        موجودی
+                    </th>
+
+                    <th>
+                        وضعیت
+                    </th>
+
+                    <th width="170">
+                        عملیات
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+
+
+<!-- ================= MODAL ================= -->
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <span id="modalTitle">
+
+                عنوان
+
+            </span>
+
+            <button id="btnCloseModal">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <div
+            id="modalBody"
+            class="modal-body">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script type="module" src="/js/accounts.js"></script>
+<script type="module" src="/js/modal.js"></script>
+
+</body>
+
+</html>
