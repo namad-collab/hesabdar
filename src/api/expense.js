@@ -4,6 +4,7 @@ import { WORKSPACE_ID } from "../config.js";
 
 import { decreaseBalance, recalculateBalance } from "../services/accountService.js";
 import { now } from "../services/dateService.js";
+import { saveTransactionTags } from "../services/tagService.js";
 
 /* ===========================================
    لیست هزینه‌ها
@@ -54,7 +55,7 @@ export async function createExpense(request, env) {
     const d = now();
     const documentNo = crypto.randomUUID();
 
-    await run(
+     const transactionId = await run(
         env,
         `
         INSERT INTO transactions(
@@ -106,6 +107,14 @@ export async function createExpense(request, env) {
                 d.gregorian
 
         ]
+    );
+
+    const transactionId = insert.meta.last_row_id;
+    await saveTransactionTags(
+        env,
+        WORKSPACE_ID,
+        transactionId,
+        body.tags
     );
 
     await decreaseBalance(

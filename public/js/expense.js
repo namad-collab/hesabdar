@@ -250,6 +250,12 @@ value="${expense?.amount || 0}">
 id="expenseDescription"
 value="${expense?.description || ""}">
 
+<label>هشتگ</label>
+<select
+    id="expenseTags"
+    multiple>
+</select>
+
 <div class="modal-footer">
 
 <button

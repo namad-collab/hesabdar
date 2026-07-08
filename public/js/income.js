@@ -295,6 +295,12 @@ async function showIncomeModal(income = null) {
         id="incomeDescription"
         value="${income?.description || ""}">
 
+        <label>هشتگ</label>
+        <select
+            id="incomeTags"
+            multiple>
+        </select>
+
         <div class="modal-footer">
 
         <button

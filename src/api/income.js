@@ -4,6 +4,7 @@ import { WORKSPACE_ID } from "../config.js";
 
 import { increaseBalance, recalculateBalance } from "../services/accountService.js";
 import { now } from "../services/dateService.js";
+import { saveTransactionTags } from "../services/tagService.js";
 
 
 /* ===========================================
@@ -55,7 +56,7 @@ export async function createIncome(request, env) {
 
     const d = now();
     const documentNo = crypto.randomUUID();
-   await run(
+    const insert = await run(
     env,
     `
     INSERT INTO transactions(
@@ -106,7 +107,15 @@ export async function createIncome(request, env) {
         d.gregorian
 
     ]
-);
+    );
+
+    const transactionId = insert.meta.last_row_id;
+    await saveTransactionTags(
+        env,
+        WORKSPACE_ID,
+        transactionId,
+        body.tags
+    );
 
     await increaseBalance(
 
