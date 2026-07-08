@@ -2,11 +2,17 @@ import { api } from "./api.js";
 import { openModal, closeModal } from "./modal.js";
 import { fillAccounts } from "./accounts.js";
 
+import { initDatePicker } from "./datePicker.js";
+
 let transfers = [];
 
 window.onload = async () => {
 
     bindEvents();
+
+    initDatePicker("#fromDate");
+    initDatePicker("#toDate");
+    
     await loadTransfers();
 };
 

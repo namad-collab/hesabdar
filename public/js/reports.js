@@ -1,8 +1,21 @@
 import { api } from "./api.js";
 
+import { initDatePicker } from "./datePicker.js";
+   
 let transactions = [];
 
-export async function loadTransactions() {
+window.onload = async () => {
+
+    bindEvents();
+
+    initDatePicker("#fromDate");
+    initDatePicker("#toDate");
+
+    await loadReport();
+
+};
+
+    export async function loadTransactions() {
 
     try {
 

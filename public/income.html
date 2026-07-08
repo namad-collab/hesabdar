@@ -103,13 +103,9 @@ placeholder="جستجو">
 
 </select>
 
-<input
-id="fromDate"
-type="date">
+ <input id="fromDate" type="text" autocomplete="off" placeholder="از تاریخ">
+ <input id="toDate" type="text" autocomplete="off" placeholder="تا تاریخ">
 
-<input
-id="toDate"
-type="date">
 
 <button
 id="btnRefreshIncome">
@@ -197,7 +193,13 @@ id="btnRefreshIncome">
 </div>
 
 </div>
-
+<!-- ------********datepiker************* -->
+<link rel="stylesheet" href="/vendor/persian-datepicker/persian-datepicker.min.css">
+<script src="/vendor/persian-datepicker/jquery.min.js"></script>
+<script src="/vendor/persian-datepicker/persian-date.min.js"></script>
+<script src="/vendor/persian-datepicker/persian-datepicker.min.js"></script>
+<script type="module" src="/js/income.js"></script>
+<!-- ------********datepiker************* -->
 <script type="module" src="/js/income.js"></script>
 
 </body>
