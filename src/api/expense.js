@@ -55,7 +55,7 @@ export async function createExpense(request, env) {
     const d = now();
     const documentNo = crypto.randomUUID();
 
-     const transactionId = await run(
+     const insert = await run(
         env,
         `
         INSERT INTO transactions(
