@@ -7,7 +7,8 @@ export async function getTags(env, workspaceId) {
         `
         SELECT
             id,
-            title
+            title,
+            color
         FROM tags
         WHERE workspace_id=?
         ORDER BY title
@@ -19,81 +20,94 @@ export async function getTags(env, workspaceId) {
 
 }
 
-export async function saveTransactionTags(
+export async function createTag(env, workspaceId, title, color="#2563eb") {
+
+    const exist = await query(
+        env,
+        `
+        SELECT id
+        FROM tags
+        WHERE workspace_id=?
+        AND title=?
+        `,
+        [
+            workspaceId,
+            title
+        ]
+    );
+
+    if(exist.results.length)
+        return exist.results[0].id;
+
+    const result = await run(
+        env,
+        `
+        INSERT INTO tags(
+
+            workspace_id,
+            title,
+            color
+
+        )
+
+        VALUES(?,?,?)
+        `,
+        [
+            workspaceId,
+            title,
+            color
+        ]
+    );
+
+    return result.meta.last_row_id;
+
+}
+
+export async function setTransactionTags(
+
     env,
-    workspaceId,
     transactionId,
-    tags
+    tagIds
+
 ){
 
     await run(
+
         env,
+
         `
         DELETE FROM transaction_tags
         WHERE transaction_id=?
         `,
-        [transactionId]
+
+        [
+            transactionId
+        ]
+
     );
 
-    if(!tags || tags.length===0)
-        return;
-
-    for(const title of tags){
-
-        let tag = await query(
-            env,
-            `
-            SELECT id
-            FROM tags
-            WHERE workspace_id=?
-            AND title=?
-            `,
-            [
-                workspaceId,
-                title
-            ]
-        );
-
-        let tagId;
-
-        if(tag.results.length===0){
-
-            const insert = await run(
-                env,
-                `
-                INSERT INTO tags(
-                    workspace_id,
-                    title
-                )
-                VALUES(?,?)
-                `,
-                [
-                    workspaceId,
-                    title
-                ]
-            );
-
-            tagId = insert.meta.last_row_id;
-
-        }else{
-
-            tagId = tag.results[0].id;
-
-        }
+    for(const tagId of tagIds){
 
         await run(
+
             env,
+
             `
             INSERT INTO transaction_tags(
+
                 transaction_id,
                 tag_id
+
             )
+
             VALUES(?,?)
             `,
+
             [
                 transactionId,
                 tagId
             ]
+
         );
 
     }

@@ -5,6 +5,11 @@ import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 
 import {
+    getAllTags,
+    addTag
+} from "./api/tags.js";
+
+import {
     getAccounts,
     createAccount,
     updateAccount,
@@ -176,6 +181,20 @@ export async function router(request, env) {
 
         if (request.method === "GET")
             return getReports(request, env);
+
+    }
+
+    /* ==========================================
+   Tags
+    ========================================== */
+
+    if (url.pathname === "/api/tags") {
+
+        if (request.method === "GET")
+            return getAllTags(env);
+
+        if (request.method === "POST")
+            return addTag(request, env);
 
     }
 
