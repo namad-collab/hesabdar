@@ -6,6 +6,13 @@ import { decreaseBalance, recalculateBalance } from "../services/accountService.
 import { now } from "../services/dateService.js";
 import { setTransactionTags } from "../services/tagService.js";
 
+import {
+
+    createTag,
+    setTransactionTags
+
+} from "../services/tagService.js";
+
 /* ===========================================
    لیست هزینه‌ها
 =========================================== */
@@ -39,6 +46,33 @@ export async function getExpense(env) {
         `,
         [WORKSPACE_ID]
     );
+
+    for (const row of result.results) {
+
+        const tags = await query(
+            env,
+            `
+            SELECT
+
+                tg.id,
+                tg.title,
+                tg.color
+
+            FROM transaction_tags tt
+
+            INNER JOIN tags tg
+                ON tg.id = tt.tag_id
+
+            WHERE tt.transaction_id=?
+            `,
+            [
+                row.id
+            ]
+        );
+
+        row.tags = tags.results;
+
+        }
 
     return ok(result.results);
 
@@ -110,11 +144,22 @@ export async function createExpense(request, env) {
     );
 
     const transactionId = insert.meta.last_row_id;
+
+    const tagIds = [];
+    for (const title of body.tags || []) {
+        const id = await createTag(
+            env,
+            WORKSPACE_ID,
+            title
+        );
+        tagIds.push(id);
+
+    }
+
     await setTransactionTags(
         env,
-        WORKSPACE_ID,
         transactionId,
-        body.tags
+        tagIds
     );
 
     await decreaseBalance(

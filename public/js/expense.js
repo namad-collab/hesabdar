@@ -6,6 +6,7 @@ import { initDatePicker } from "./datePicker.js";
 
 let expenses = [];
 let filtered = [];
+let expenseTags=null;
 
 window.onload = async () => {
 
@@ -251,10 +252,7 @@ id="expenseDescription"
 value="${expense?.description || ""}">
 
 <label>هشتگ</label>
-<select
-    id="expenseTags"
-    multiple>
-</select>
+<div id="expenseTagsContainer"></div>
 
 <div class="modal-footer">
 
@@ -281,6 +279,24 @@ id="btnSaveExpense">
     );
 
     await fillAccounts("expenseAccount");
+
+    expenseTags=new TagInput("expenseTagsContainer");
+    await expenseTags.init();
+
+    if (expense1?.tags) {
+
+        expense1.tags.forEach(t => {
+
+            expenseTags.add({
+
+                id: t.id,
+                title: t.title
+
+            });
+
+        });
+
+    }
 
     if (expense)
         document.getElementById("expenseAccount").value = expense.account_id;
@@ -314,6 +330,8 @@ async function saveExpense(id = null) {
             return;
 
         }
+
+        body.tags = incomeTags.values();
 
         if (id == null) {
 

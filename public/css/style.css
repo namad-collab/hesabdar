@@ -400,3 +400,137 @@ th,td{
     border-radius:6px;
 
 }
+.tag-input{
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    padding:8px;
+
+    background:#fff;
+
+}
+
+.tag-selected{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-bottom:8px;
+
+}
+
+.tag-chip{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+}
+
+.tag-chip b{
+
+    cursor:pointer;
+
+    font-size:16px;
+
+}
+
+.tag-text{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    padding:8px;
+
+}
+
+.tag-list{
+
+    margin-top:8px;
+
+    border:1px solid #ddd;
+
+    border-radius:6px;
+
+    max-height:180px;
+
+    overflow:auto;
+
+    background:white;
+
+}
+
+.tag-item{
+
+    padding:10px;
+
+    cursor:pointer;
+
+}
+
+.tag-item:hover{
+
+    background:#f5f5f5;
+
+}
+
+.tag-item-create{
+
+    padding:10px;
+
+    cursor:pointer;
+
+    color:#2563eb;
+
+    font-weight:bold;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+.table-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin-top:6px;
+
+}
+
+.table-tag{
+
+    padding:3px 10px;
+
+    border-radius:20px;
+
+    color:white;
+
+    font-size:11px;
+
+}

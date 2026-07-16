@@ -3,9 +3,11 @@ import { openModal, closeModal } from "./modal.js";
 import { fillAccounts } from "./accounts.js";
 
 import { initDatePicker } from "./datePicker.js";
+import { TagInput } from "./tagInput.js";
 
 let incomes = [];
 let filtered = [];
+let incomeTags = null;
 
 window.onload = async () => {
 
@@ -232,7 +234,39 @@ ${Number(i.amount).toLocaleString("fa-IR")}
 
 <td>
 
+<div>
+
 ${i.description || ""}
+
+</div>
+
+<div class="table-tags">
+
+${
+
+(i.tags || [])
+
+.map(tag =>
+
+`
+
+<span
+class="table-tag"
+style="background:${tag.color}">
+
+${tag.title}
+
+</span>
+
+`
+
+)
+
+.join("")
+
+}
+
+</div>
 
 </td>
 
@@ -296,10 +330,7 @@ async function showIncomeModal(income = null) {
         value="${income?.description || ""}">
 
         <label>هشتگ</label>
-        <select
-            id="incomeTags"
-            multiple>
-        </select>
+        <div id="incomeTagsContainer"></div>
 
         <div class="modal-footer">
 
@@ -328,6 +359,24 @@ async function showIncomeModal(income = null) {
 
    await fillAccounts("incomeAccount");
 
+   incomeTags = new TagInput("incomeTagsContainer");
+    await incomeTags.init();
+
+    if (income?.tags) {
+
+        income.tags.forEach(t => {
+
+            incomeTags.add({
+
+                id: t.id,
+                title: t.title
+
+            });
+
+        });
+
+    }
+
     if (income) {
 
         document.getElementById("incomeAccount").value =
@@ -354,7 +403,9 @@ async function saveIncome(id = null) {
                 Number(document.getElementById("incomeAmount").value),
 
             description:
-                document.getElementById("incomeDescription").value.trim()
+                document.getElementById("incomeDescription").value.trim(),
+            tags:
+                 incomeTags.values()
 
         };
 
@@ -366,6 +417,7 @@ async function saveIncome(id = null) {
 
         }
 
+        body.tags = incomeTags.values();
         if (id == null) {
 
             await api.post("/api/income", body);
