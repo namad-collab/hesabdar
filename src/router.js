@@ -1,7 +1,7 @@
 import { error } from "./utils.js";
 
 import { ping } from "./api/ping.js";
-import { setup } from "./api/setup.js";
+// import { setup } from "./api/setup.js";
 import { getDashboard } from "./api/dashboard.js";
 
 import {
@@ -51,11 +51,11 @@ export async function router(request, env) {
        Setup
     =========================== */
 
-    if (url.pathname === "/api/setup") {
+    // if (url.pathname === "/api/setup") {
 
-        return setup(request, env);
+    //     return setup(request, env);
 
-    }
+    // }
 
     /* ===========================
        Dashboard

@@ -4,7 +4,7 @@ import { WORKSPACE_ID } from "../config.js";
 
 import { increaseBalance, recalculateBalance } from "../services/accountService.js";
 import { now } from "../services/dateService.js";
-import { saveTransactionTags } from "../services/tagService.js";
+import { setTransactionTags } from "../services/tagService.js";
 
 
 /* ===========================================
@@ -110,7 +110,7 @@ export async function createIncome(request, env) {
     );
 
     const transactionId = insert.meta.last_row_id;
-    await saveTransactionTags(
+    await setTransactionTags(
         env,
         WORKSPACE_ID,
         transactionId,
